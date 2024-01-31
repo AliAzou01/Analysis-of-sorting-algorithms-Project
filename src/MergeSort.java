@@ -1,0 +1,93 @@
+
+
+public class MergeSort extends Algorithm{
+    
+    protected int[] tab;
+
+    public MergeSort() {
+        super("Merge Sort");
+    }
+
+
+    public String getName() {
+        return super.getName();
+    }
+
+    public int getNb_comparaison() {
+        return super.getNb_comparaison();
+    }
+
+    public double getExec_time() {
+        return super.getExec_time();
+    }
+
+    public int[] sort(int[] tab) {
+        this.tab=new int[tab.length];
+        for (int i = 0; i < tab.length; i++) {
+            this.tab[i]=tab[i];
+        }
+        int start=0;
+        int end=tab.length-1;
+        long beginT=System.nanoTime();
+        mergeSort(start,end);
+        long endT = System.nanoTime();
+
+        super.setExec_time((endT-beginT)/1e9);
+        return this.tab;
+    }
+
+    public void mergeSort(int start, int end) {
+        if ((end - start) > 0) {
+            super.setNb_comparaison(super.getNb_comparaison() + 1);
+            mergeSort(start, start + (end - start) / 2);
+            mergeSort(start + (end - start) / 2 + 1, end);
+            merge(start, start + (end - start) / 2, start + (end - start) / 2 + 1, end);
+        }
+    }
+
+    public void merge(int start1, int end1, int start2, int end2) {
+		int[] tab1 = new int[end1 - start1 + 1];
+		int[] tab2 = new int[end2 - start2 + 1];
+		int[] tmp = new int[tab1.length + tab2.length];
+		System.arraycopy(tab, start1, tab1, 0, tab1.length);
+		System.arraycopy(tab, start2, tab2, 0, tab2.length);
+
+	    int indexTab1 = 0;
+	    int indexTab2 = 0;
+	    int indexTabTmp = 0;
+
+		while (indexTab1 < tab1.length && indexTab2 < tab2.length) {
+			if (tab1[indexTab1] < tab2[indexTab2]) {
+				tmp[indexTabTmp] = tab1[indexTab1];
+                indexTabTmp++;
+                indexTab1++;
+                super.setNb_comparaison(super.getNb_comparaison() + 1);
+			} else {
+				tmp[indexTabTmp] = tab2[indexTab2];
+                indexTabTmp++;
+                indexTab2++;
+                super.setNb_comparaison(super.getNb_comparaison() + 1);
+			}
+
+		}
+
+		while (indexTab1 < tab1.length) {
+			tmp[indexTabTmp] = tab1[indexTab1];
+            indexTab1++;
+            indexTabTmp++;
+            super.setNb_comparaison(super.getNb_comparaison() + 1);
+		}
+
+		while (indexTab2 < tab2.length) {
+			tmp[indexTabTmp] = tab2[indexTab2];
+            indexTab2++;
+            indexTabTmp++;
+            super.setNb_comparaison(super.getNb_comparaison() + 1);
+		}
+
+		for (int i = 0; i < tmp.length; i++) {
+			tab[start1 + i] =  tmp[i];
+		}
+        //apelle a la méthode repaint
+	}
+}
