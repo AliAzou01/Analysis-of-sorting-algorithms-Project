@@ -1,0 +1,48 @@
+
+public class InsertionSort extends Algorithm {
+
+    public InsertionSort() {
+        super("Insertion Sort");
+    }
+
+    public String getName() {
+        return super.getName();
+    }
+
+    public int getNb_comparaison() {
+        return super.getNb_comparaison();
+    }
+
+    public double getExec_time() {
+        return super.getExec_time();
+    }
+
+    public int[] sort(int[] tab) {
+
+        int n = tab.length;
+        int[] res = new int[tab.length];
+
+        for (int i = 0; i < res.length; i++) {
+            res[i] = tab[i];
+        }
+        long begin = System.nanoTime();
+        for (int j = 1; j < n; j++) {
+            int key = res[j];
+            int i = j - 1;
+
+            while (i >= 0 && res[i] > key) {
+                res[i + 1] = res[i];
+                i--;
+                super.setNb_comparaison(super.getNb_comparaison() + 1);
+            }
+
+            res[i + 1] = key;
+        }
+        long end = System.nanoTime();
+
+        super.setExec_time((end - begin) / 1e9);
+
+        return res;
+    }
+
+}
