@@ -1,6 +1,6 @@
 package view;
 
-import model.Algorithms.*;
+import algorithms.*;
 import javax.swing.*;
 
 public class AlgorithmWorker extends SwingWorker<Void, Void> {

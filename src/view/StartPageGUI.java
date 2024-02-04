@@ -4,8 +4,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import model.Algorithm;
-import model.MergeSort;
+import algorithms.*;
 
 public class StartPageGUI extends JFrame implements ActionListener {
     private static final int BUTTON_WIDTH = 200;
