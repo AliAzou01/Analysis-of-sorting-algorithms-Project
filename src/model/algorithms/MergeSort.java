@@ -1,5 +1,4 @@
-//package model;
-
+package algorithms;
 public class MergeSort extends Algorithm{
     
     protected int[] tab;

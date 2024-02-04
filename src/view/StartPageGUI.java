@@ -1,5 +1,4 @@
 package view;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -11,11 +10,15 @@ import model.MergeSort;
 public class StartPageGUI extends JFrame implements ActionListener {
     private static final int BUTTON_WIDTH = 200;
     private static final int BUTTON_HEIGHT = 100;
+    private static final String MERGE_SORT = "MergeSort";
+    private static final String INSERTION_SORT = "InsertionSort";
+    private static final String BUBBLE_SORT = "BubbleSort";
+    private static final String SELECTION_SORT = "SelectionSort";
 
-    private JButton mergeSort, insertionSort,bubbleSort,SelectionSort;
+    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton;
     private JLabel label;
-    private JTextField sizeTabTextF;
-    private JTextField disorderPercentageTextF;
+    private JTextField sizeTextField;
+    private JTextField disorderPercentageTextField;
 
     public StartPageGUI() {
         createAndShowGUI();
@@ -28,50 +31,45 @@ public class StartPageGUI extends JFrame implements ActionListener {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         Font font = new Font("Calibri", Font.PLAIN, 20);
-        
+
         label = new JLabel("Please choose the algorithm you want to visualize the execution of");
         label.setFont(font);
 
         JPanel labelPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         labelPanel.add(label);
 
-        mergeSort = createButton("MergeSort", font);
-        mergeSort.setActionCommand("MergeSort");
+        mergeSortButton = createButton(MERGE_SORT, font);
+        insertionSortButton = createButton(INSERTION_SORT, font);
+        bubbleSortButton = createButton(BUBBLE_SORT, font);
+        selectionSortButton = createButton(SELECTION_SORT, font);
 
-        insertionSort = createButton("InsertionSort", font);
-        insertionSort.setActionCommand("InsertionSort");
-        
-        JLabel sizeTabTextFTitle = new JLabel("Enter la taille de tableau:");
-        JLabel disorderPercentageTextFTitle = new JLabel("Enter le percentage de désorde:");
-        sizeTabTextF = new JTextField(10);
-        sizeTabTextF.setFont(font);
-        disorderPercentageTextF = new JTextField(10);
-        disorderPercentageTextF.setFont(font);
+        JLabel sizeLabel = new JLabel("Enter the size of the table:");
+        JLabel disorderPercentageLabel = new JLabel("Enter the percentage of disorder:");
+        sizeTextField = new JTextField(10);
+        sizeTextField.setFont(font);
+        disorderPercentageTextField = new JTextField(10);
+        disorderPercentageTextField.setFont(font);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        buttonPanel.add(mergeSort);
-        buttonPanel.add(insertionSort);
+        buttonPanel.add(mergeSortButton);
+        buttonPanel.add(insertionSortButton);
 
-        JPanel detail = new JPanel();
-        detail.add(sizeTabTextFTitle);
-        detail.add(sizeTabTextF);
-        detail.add(disorderPercentageTextFTitle);
-        detail.add(disorderPercentageTextF);
-       
+        JPanel detailPanel = new JPanel();
+        detailPanel.add(sizeLabel);
+        detailPanel.add(sizeTextField);
+        detailPanel.add(disorderPercentageLabel);
+        detailPanel.add(disorderPercentageTextField);
 
         JPanel mainPanel = new JPanel();
         mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
         mainPanel.add(Box.createVerticalGlue());
         mainPanel.add(labelPanel);
-        mainPanel.add(Box.createVerticalStrut(20)); 
+        mainPanel.add(Box.createVerticalStrut(20));
         mainPanel.add(buttonPanel);
         mainPanel.add(Box.createVerticalGlue());
-        mainPanel.add(Box.createVerticalStrut(20)); 
-        mainPanel.add(detail);
+        mainPanel.add(Box.createVerticalStrut(20));
+        mainPanel.add(detailPanel);
         mainPanel.add(Box.createVerticalGlue());
-
-
-
 
         getContentPane().add(mainPanel, BorderLayout.CENTER);
 
@@ -89,36 +87,40 @@ public class StartPageGUI extends JFrame implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Algorithm algorithm=null;
+        Algorithm algorithm = null;
         int sizeTab;
         int disorderPercentage;
         switch (e.getActionCommand()) {
-            case "MergeSort":
-                algorithm = new MergeSort ();
-            break;
-            case "InsertionSort":
+            case MERGE_SORT:
+                algorithm = new MergeSort();
+                break;
+            case INSERTION_SORT:
                 //algorithm = new InsertionSort();
-            break;
-            case "BubbleSort":
+                break;
+            case BUBBLE_SORT:
                 //algorithm = new BubbleSort() ;
                 break;
-            case "SelectionSort":
+            case SELECTION_SORT:
                 //algorithm = new SelectionSort() ;
-            break;
+                break;
             default:
                 throw new IllegalStateException("Unexpected value: " + e.getActionCommand());
         }
-        sizeTab =Integer.parseInt(sizeTabTextF.getText());
-        disorderPercentage = Integer.parseInt(disorderPercentageTextF.getText());
-        System.out.println(sizeTab+" , "+disorderPercentage);
-
-        this.dispose();
-        GUIAlgorithm window = new GUIAlgorithm(algorithm,sizeTab,disorderPercentage);
-        window.setVisible(true);
+        try {
+            sizeTab = Integer.parseInt(sizeTextField.getText());
+            disorderPercentage = Integer.parseInt(disorderPercentageTextField.getText());
+            if (sizeTab <= 0 || disorderPercentage < 0 || disorderPercentage > 100) {
+                throw new NumberFormatException();
+            }
+            dispose();
+            GUIAlgorithm window = new GUIAlgorithm(algorithm, sizeTab, disorderPercentage);
+            window.setVisible(true);
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Please enter valid integer values for size and percentage.", "Input Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new StartPageGUI());
+        SwingUtilities.invokeLater(StartPageGUI::new);
     }
 }
-

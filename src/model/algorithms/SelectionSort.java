@@ -1,6 +1,5 @@
-import java.util.Random;
-
-public class SelectionSort extends Algorithm implements SortingAlgorithms {
+package algorithms;
+public class SelectionSort extends Algorithm {
 
     public String getName() {
         return super.getName();

@@ -9,11 +9,7 @@ import utils.EcouteurModele;
 import java.awt.*;
 import java.awt.event.*;
 
-/**
- * GUITetris
- */
-
-public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurModele {
+public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurModele  {
     private BarChart algorithmPanel;
     private JPanel bottomPanel;
     private JButton restart,start;
@@ -31,11 +27,12 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         setLocationRelativeTo(this);
 
         this.algorithm = algorithm;
-        this.algorithm.ajoutEcouteur(this);
+        algorithm.ajoutEcouteur(this);
+        
         
         Random_Generator_optimised g=new Random_Generator_optimised(sizeTab, disorderPercentage);
         this.tab=g.swap_random();
-        this.algorithmPanel = new BarChart(tab,1250,600);
+        this.algorithmPanel = new BarChart(tab);
         add(algorithmPanel,BorderLayout.CENTER);
         JPanel mainPanel = new JPanel();
         mainPanel.add(algorithmPanel);
@@ -64,9 +61,11 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
             restart();
         }
         if (e.getSource() == start) {
-            algorithm.sort(this.tab);
+            AlgorithmWorker worker = new AlgorithmWorker(algorithm, tab);
+            worker.execute();
+
         }
-    }
+    }  
 
     public void restart() {
         this.dispose();
@@ -86,12 +85,12 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         try{
             if (tab.length<100) {
                 Thread.sleep(20);
-            }else if(tab.length<300){
-                Thread.sleep(30);
+            }else if(tab.length<=300){
+                Thread.sleep(50);
             }else if(tab.length<600){
                 Thread.sleep(50);
             }else{
-                Thread.sleep(110);
+                Thread.sleep(10);
             }
         }catch (Exception e) {
             // TODO: handle exception

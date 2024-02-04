@@ -1,4 +1,5 @@
-public class BubbleSort extends Algorithm implements SortingAlgorithms {
+package algorithms;
+public class BubbleSort extends Algorithm{
 
     public String getName() {
         return super.getName();

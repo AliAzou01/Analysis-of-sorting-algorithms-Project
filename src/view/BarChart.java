@@ -1,22 +1,21 @@
 package view;
-
 import javax.swing.*;
 import java.awt.*;
 
-
 public class BarChart extends JPanel {
-    public int[] tableau;
-    public int index1;
-    public int index2;
-    public int width = 400;
-    public int height = 300;
+    private int[] tableau;
+    private int index1;
+    private int index2;
+    private final int width=1250;
+    private final int height=600;
+    private static final Color BLUE_COLOR = Color.BLUE;
+    private static final Color RED_COLOR = Color.RED;
+    private static final Color GREEN_COLOR = Color.GREEN;
 
-    public BarChart(int [] tab,int width,int height) {
-        this.tableau = tab;
-        this.index1=0;
-        this.index2=0;
-        this.width=width;
-        this.height=height;
+    public BarChart(int[] tableau) {
+        this.tableau = tableau;
+        this.index1 = 0;
+        this.index2 = 0;
     }
 
     @Override
@@ -35,14 +34,13 @@ public class BarChart extends JPanel {
 
         double scaleFactor = (double) height / maxValue;
 
-        g2d.setColor(Color.BLUE);
         for (int i = 0; i < tableau.length; i++) {
-            if(i==index1){
-                g2d.setColor(Color.RED);
-            }else if(i==index2){
-                g2d.setColor(Color.GREEN);
-            }else{
-                g2d.setColor(Color.BLUE);
+            if (i == index1) {
+                g2d.setColor(RED_COLOR);
+            } else if (i == index2) {
+                g2d.setColor(GREEN_COLOR);
+            } else {
+                g2d.setColor(BLUE_COLOR);
             }
             int barHeight = (int) (tableau[i] * scaleFactor);
             int x = i * barWidth;
@@ -52,11 +50,11 @@ public class BarChart extends JPanel {
     }
 
     // Méthode pour mettre à jour le tableau et redessiner le panneau
-    public void updateAndRepaint(int [] tab,int index1,int index2) {
-        this.tableau = tab;
-        this.index1=index1;
-        this.index2=index2;
-        paintComponent(getComponentGraphics(getGraphics()));
-        //repaint();
+    public void updateAndRepaint(int[] tableau, int index1, int index2) {
+    
+        this.tableau = tableau;
+        this.index1 = index1;
+        this.index2 = index2;
+        repaint();
     }
 }

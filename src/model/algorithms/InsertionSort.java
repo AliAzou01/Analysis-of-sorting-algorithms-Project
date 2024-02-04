@@ -1,4 +1,4 @@
-
+package algorithms;
 public class InsertionSort extends Algorithm {
 
     public InsertionSort() {
