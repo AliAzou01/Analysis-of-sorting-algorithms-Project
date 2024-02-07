@@ -7,7 +7,6 @@ public class MergeSort extends Algorithm{
         super("Merge Sort");
     }
 
-
     public String getName() {
         return super.getName();
     }
@@ -25,8 +24,9 @@ public class MergeSort extends Algorithm{
         for (int i = 0; i < tab.length; i++) {
             this.tab[i]=tab[i];
         }
+        super.setTab(tab);
         int start=0;
-        int end=tab.length-1;
+        int end=this.tab.length-1;
         long beginT=System.nanoTime();
         mergeSort(start,end);
         long endT = System.nanoTime();
@@ -48,6 +48,7 @@ public class MergeSort extends Algorithm{
 		int[] tab1 = new int[end1 - start1 + 1];
 		int[] tab2 = new int[end2 - start2 + 1];
 		int[] tmp = new int[tab1.length + tab2.length];
+
 		System.arraycopy(tab, start1, tab1, 0, tab1.length);
 		System.arraycopy(tab, start2, tab2, 0, tab2.length);
 
@@ -60,20 +61,25 @@ public class MergeSort extends Algorithm{
 				tmp[indexTabTmp] = tab1[indexTab1];
                 indexTabTmp++;
                 indexTab1++;
+
+                super.setIndex1(indexTab1+start1);
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
 			} else {
 				tmp[indexTabTmp] = tab2[indexTab2];
                 indexTabTmp++;
                 indexTab2++;
+
+                super.setIndex2(indexTab2+start2);
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
 			}
-
 		}
 
 		while (indexTab1 < tab1.length) {
 			tmp[indexTabTmp] = tab1[indexTab1];
             indexTab1++;
             indexTabTmp++;
+
+            super.setIndex1(indexTab1+start1);
             super.setNb_comparaison(super.getNb_comparaison() + 1);
 		}
 
@@ -81,12 +87,15 @@ public class MergeSort extends Algorithm{
 			tmp[indexTabTmp] = tab2[indexTab2];
             indexTab2++;
             indexTabTmp++;
+
+            super.setIndex2(indexTab2+start1);
             super.setNb_comparaison(super.getNb_comparaison() + 1);
 		}
 
 		for (int i = 0; i < tmp.length; i++) {
 			tab[start1 + i] =  tmp[i];
 		}
-        //apelle a la méthode repaint
+        super.setTab(tab);
 	}
+    
 }

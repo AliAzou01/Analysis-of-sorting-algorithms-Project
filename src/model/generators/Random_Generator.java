@@ -1,3 +1,4 @@
+package generators;
 import java.util.Random;
 
 public class Random_Generator {
@@ -41,12 +42,7 @@ public class Random_Generator {
             tmp = res[idx1];
             res[idx1] = res[idx2];
             res[idx2] = tmp;
-
         }
-
         return res;
     }
-
-
-
 }

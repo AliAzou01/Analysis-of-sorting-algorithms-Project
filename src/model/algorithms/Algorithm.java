@@ -67,5 +67,6 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
         for (EcouteurModele e : super.ecouteurs) {
             e.modelMisAJour(this);
         }
+        System.out.println("<---------------");
     }
 }

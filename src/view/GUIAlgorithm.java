@@ -3,7 +3,7 @@ package view;
 import javax.swing.*;
 
 import algorithms.Algorithm;
-//import Random_Generator_optimised;
+import generators.Random_Generator;
 import utils.EcouteurModele;
 
 import java.awt.*;
@@ -30,8 +30,8 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         algorithm.ajoutEcouteur(this);
         
         
-        //Random_Generator_optimised g=new Random_Generator_optimised(sizeTab, disorderPercentage);
-        //this.tab=g.swap_random();
+        Random_Generator g=new Random_Generator(sizeTab, disorderPercentage);
+        this.tab=g.swap_random();
         this.algorithmPanel = new BarChart(tab);
         add(algorithmPanel,BorderLayout.CENTER);
         JPanel mainPanel = new JPanel();
@@ -82,6 +82,7 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         int index1=algorithm.getIndex1();
         int index2=algorithm.getIndex2();
         this.algorithmPanel.updateAndRepaint(tab,index1,index2);
+        System.out.println("--------------------------");
         try{
             if (tab.length<100) {
                 Thread.sleep(20);
