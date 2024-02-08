@@ -3,10 +3,10 @@
 
 if [ $? -eq 0 ]; then
 
-    echo -n "Please insert the size of the array : "
+
     read tailleTableau
 
-    echo -n "Please insert the disorder percentage : "
+
     read pourcentageDesordre
 
     # Ajouter l'en-tête uniquement si le fichier est vide ou n'existe pas

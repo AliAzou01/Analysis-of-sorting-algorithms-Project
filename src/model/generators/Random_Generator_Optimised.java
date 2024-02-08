@@ -136,8 +136,12 @@ public class Random_Generator_Optimised {
         return false;
     }
 
-    // public static void main(String[] args) {
-    //     Random_Generator_Optimised gen = new Random_Generator_Optimised(1000000, 80);
-    //     int[] tab = gen.swap_random();
-    // }
+    public static void main(String[] args) {
+        Random_Generator_Optimised gen = new Random_Generator_Optimised(10000000, 50);
+        long begin = System.currentTimeMillis();
+        int[] tab = gen.swap_random();
+        long end = System.currentTimeMillis();
+
+        System.out.println("générateur fini en "+(end-begin)/1000+"s");
+    }
 }

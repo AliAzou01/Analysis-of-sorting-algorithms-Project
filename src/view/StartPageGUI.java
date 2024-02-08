@@ -24,7 +24,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
     }
 
     private void createAndShowGUI() {
-        setSize(800, 500);
+        setSize(1000, 500);
         setTitle("Algorithms");
         setLocationRelativeTo(this);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -51,7 +51,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.add(mergeSortButton);
-        buttonPanel.add(insertionSortButton);
+        // buttonPanel.add(insertionSortButton);
 
         JPanel detailPanel = new JPanel();
         detailPanel.add(sizeLabel);

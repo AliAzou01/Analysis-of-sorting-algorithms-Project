@@ -39,8 +39,8 @@ public class Random_Generator_optimised {
                 int firstIndex = 0;
                 int lastIndex = firstIndex + halfSize;
                 do {
-                    idx1 = firstIndex + rand.nextInt((lastIndex - firstIndex));
-                    idx2 = firstIndex + rand.nextInt((lastIndex - firstIndex));
+                    idx1 = rand.nextInt(size);
+                    idx2 = rand.nextInt(size);
                 } while (idx1 == idx2 || (res[idx1] == idx2 || res[idx2] == idx1));
 
                 tmp = res[idx1];

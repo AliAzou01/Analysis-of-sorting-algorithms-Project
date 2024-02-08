@@ -37,7 +37,7 @@ public class MergeSort extends Algorithm{
 
     public void mergeSort(int start, int end) {
         if ((end - start) > 0) {
-            super.setNb_comparaison(super.getNb_comparaison() + 1);
+            
             mergeSort(start, start + (end - start) / 2);
             mergeSort(start + (end - start) / 2 + 1, end);
             merge(start, start + (end - start) / 2, start + (end - start) / 2 + 1, end);

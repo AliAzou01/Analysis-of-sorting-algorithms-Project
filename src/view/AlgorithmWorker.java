@@ -15,7 +15,6 @@ public class AlgorithmWorker extends SwingWorker<Void, Void> {
     @Override
     protected Void doInBackground() throws Exception {
         algorithm.sort(tab);
-        System.out.println("c'est fini");
         return null;
     }
 }

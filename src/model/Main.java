@@ -7,7 +7,6 @@ public class Main{
     public static void main(String[] args) {
 
 
-        //System.out.println("Algorithme\tTaille\tTempsPris\tNbInstructions");
 
         SelectionSort selection = new SelectionSort();
         BubbleSort bubble = new BubbleSort();
