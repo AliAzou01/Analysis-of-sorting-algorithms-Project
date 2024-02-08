@@ -14,7 +14,7 @@ if [ $? -eq 0 ]; then
         echo -e "Algorithme\tTaille\tDesordrePourcentage\tTempsPris\tNbInstructions" > stats.txt
     fi
 
-    java Main $tailleTableau $pourcentageDesordre >> stats.txt
+    java -cp "../../build" Main $tailleTableau $pourcentageDesordre >> stats.txt
 
     echo "Execution ended. Results available at stats.txt."
 else

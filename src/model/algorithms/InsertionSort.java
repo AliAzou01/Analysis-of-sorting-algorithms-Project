@@ -2,7 +2,7 @@ package algorithms;
 public class InsertionSort extends Algorithm {
 
     public InsertionSort() {
-        super("Insertion Sort");
+        super("InsertionSort");
     }
 
     public String getName() {

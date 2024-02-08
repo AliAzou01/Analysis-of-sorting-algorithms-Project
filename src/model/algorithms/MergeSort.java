@@ -4,7 +4,7 @@ public class MergeSort extends Algorithm{
     protected int[] tab;
 
     public MergeSort() {
-        super("Merge Sort");
+        super("MergeSort");
     }
 
     public String getName() {

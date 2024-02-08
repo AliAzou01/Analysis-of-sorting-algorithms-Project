@@ -1,10 +1,10 @@
 #!/bin/bash
-
+javac -g -d ../../build *.java algorithms/*.java generators/*.java ../utils/*.java
 
 main_script="launch.sh"
 rm stats.txt
 # Liste des tailles de tableau
-taille_tableau_list=(50 500 1000 2000 3000 4000 5000 6000 7000 8000 9000 10000)
+taille_tableau_list=(3000 4000 5000 6000 7000 8000 9000 10000)
 
 # Liste des pourcentages de désordre
 pourcentage_desordre_list=(20 50 60 90)

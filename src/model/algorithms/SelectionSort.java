@@ -10,7 +10,7 @@ public class SelectionSort extends Algorithm {
     }
 
     public SelectionSort() {
-        super("Selection Sort");
+        super("SelectionSort");
     }
 
     @Override
@@ -21,7 +21,6 @@ public class SelectionSort extends Algorithm {
             res[i]=tab[i];
         }
         int size = tab.length;
-        System.out.println("tab length dans sort de selection sort: "+size);
         for (int i = 0; i < size - 1; i++) {
             int min_idx = i;
             for (int j = i + 1; j < size; j++){
