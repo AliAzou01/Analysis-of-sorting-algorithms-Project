@@ -1,6 +1,5 @@
 #!/bin/bash
 
-#javac -g Main.java Random_Generator.java Random_Generator_optimised.java SelectionSort.java SortingAlgorithms.java
 
 if [ $? -eq 0 ]; then
 

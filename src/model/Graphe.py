@@ -12,8 +12,6 @@ def lire_donnees_csv(nom_fichier):
         for row in reader:
             algorithme = row['Algorithme']
             taille_liste = int(row['Taille'])
-            #print (taille_liste)
-            #print(f"La taille est de:{taille_liste}")
             temps_pris = float(row['TempsPris'])
             nb_instuctions = int(row['NbInstructions'])
             pourcentage_desordre = float(row['DesordrePourcentage'])
@@ -49,10 +47,7 @@ def creer_figures_par_desordre(algorithmes):
                     if p == pourcentage:
                         indices.append(i)
                 
-                # for i in indices:
-                #     print(data['temps_pris_liste'][i]) 
                 
-                #print(data['temps_pris_liste'][i] for i in indices)
                 # Temps pris
                 axes[0].plot([data['tailles_listes'][i] for i in indices], [data['temps_pris_liste'][i] for i in indices], marker='o', linestyle='-', label=f"{algorithme}")
 

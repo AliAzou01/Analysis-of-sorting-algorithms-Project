@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Votre fichier bash
+
 main_script="launch.sh"
-> stats.txt
+rm stats.txt
 # Liste des tailles de tableau
 taille_tableau_list=(50 500 1000 2000 3000 4000 5000 6000 7000 8000 9000 10000)
 
