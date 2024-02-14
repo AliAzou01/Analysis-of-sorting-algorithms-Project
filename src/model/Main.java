@@ -23,7 +23,7 @@ public class Main{
         int size = Integer.parseInt(args[0]);
         int disorder_percentage = Integer.parseInt(args[1]);
 
-        Random_Generator_Optimised gen = new Random_Generator_Optimised(size,disorder_percentage);
+        Random_Generator_Optimised_v2 gen = new Random_Generator_Optimised_v2(size,disorder_percentage);
 
         int[] tab = gen.swap_random();
         selection.sort(tab);

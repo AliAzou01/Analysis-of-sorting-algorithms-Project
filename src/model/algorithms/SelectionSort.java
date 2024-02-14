@@ -24,13 +24,17 @@ public class SelectionSort extends Algorithm {
         for (int i = 0; i < size - 1; i++) {
             int min_idx = i;
             for (int j = i + 1; j < size; j++){
-               super.setNb_comparaison(super.getNb_comparaison()+1);
-                if (res[j] < res[min_idx])
+                super.setNb_comparaison(super.getNb_comparaison()+1);
+                if (res[j] < res[min_idx]){
                     min_idx = j;
+                    super.setIndex2(min_idx);
+                }
             }
+            super.setIndex1(min_idx);
             int tmp = res[min_idx];
             res[min_idx] = res[i];
             res[i] = tmp;
+            super.setTab(res);
         }
         long end= System.nanoTime();
         super.setExec_time((end-begin)/1e9);

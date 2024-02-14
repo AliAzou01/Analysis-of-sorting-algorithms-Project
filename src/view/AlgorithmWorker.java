@@ -18,4 +18,3 @@ public class AlgorithmWorker extends SwingWorker<Void, Void> {
         return null;
     }
 }
-

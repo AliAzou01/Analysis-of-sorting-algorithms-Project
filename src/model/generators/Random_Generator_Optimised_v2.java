@@ -5,14 +5,14 @@ import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class Random_Generator_Optimised {
+public class Random_Generator_Optimised_v2 {
     private int size;
     private double disorder_percentage;
     private int[] tab;
     private double real_percentage;
     private int nb_differences;
 
-    public Random_Generator_Optimised(int size, double disorder_percentage) {
+    public Random_Generator_Optimised_v2(int size, double disorder_percentage) {
         if (disorder_percentage > 100 || disorder_percentage < 0) {
             throw new IllegalArgumentException("Disorder percentage must be between 0% and 100%");
         }
@@ -137,7 +137,7 @@ public class Random_Generator_Optimised {
     }
 
     public static void main(String[] args) {
-        Random_Generator_Optimised gen = new Random_Generator_Optimised(10000000, 50);
+        Random_Generator_Optimised_v2 gen = new Random_Generator_Optimised_v2(10000000, 50);
         long begin = System.currentTimeMillis();
         int[] tab = gen.swap_random();
         long end = System.currentTimeMillis();

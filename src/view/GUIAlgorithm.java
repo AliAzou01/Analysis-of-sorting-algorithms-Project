@@ -3,58 +3,95 @@ package view;
 import javax.swing.*;
 
 import algorithms.Algorithm;
-import generators.*;
+import generators.Random_Generator_optimised;
 import utils.EcouteurModele;
 
 import java.awt.*;
 import java.awt.event.*;
 
-public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurModele  {
+public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurModele {
     private BarChart algorithmPanel;
-    private JPanel bottomPanel;
-    private JButton restart,start;
+    private JPanel bottomPanel, detailPanel;
+    private JButton restart, start;
+    private JLabel nbComparisonLabel, execTimeLabel;
+    private int nbComparison;
+    private double execTime;
 
     private Algorithm algorithm;
-    private int []tab;
+    private int[] tab;
 
-    public GUIAlgorithm (Algorithm algorithm,int sizeTab,int disorderPercentage) {
+    public GUIAlgorithm(Algorithm algorithm, int sizeTab, int disorderPercentage) {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setVisible(true);
         setSize(1250, 700);
         setTitle(algorithm.getName());
-        setLocationRelativeTo(this);
+        setLocationRelativeTo(null); // Centrer la fenêtre
         setLayout(new BorderLayout());
-        setLocationRelativeTo(this);
 
         this.algorithm = algorithm;
         algorithm.ajoutEcouteur(this);
-        
-        
-        Random_Generator_optimised g=new Random_Generator_optimised(sizeTab, disorderPercentage);
-        this.tab=g.swap_random();
-        this.algorithmPanel = new BarChart(tab);
-        add(algorithmPanel,BorderLayout.CENTER);
-        JPanel mainPanel = new JPanel();
-        mainPanel.add(algorithmPanel);
-        mainPanel.setLayout(new GridLayout(1, 1));
 
-        
-        bottomPanel = new JPanel();
-        add(bottomPanel,BorderLayout.SOUTH);
-        
-        restart = new JButton("Choose another algorithm");
-        bottomPanel.add(restart);
-        restart.addActionListener(this);
-        restart.setActionCommand("restart");
-        
-        start = new JButton("Start Sorting");
-        bottomPanel.add(start);
-        start.addActionListener(this);
-        start.setActionCommand("start");
-        
-        add(mainPanel,BorderLayout.CENTER);
+        Random_Generator_optimised g = new Random_Generator_optimised(sizeTab, disorderPercentage);
+        this.tab = g.swap_random();
+        this.algorithmPanel = new BarChart(tab);
+        add(algorithmPanel, BorderLayout.CENTER);
+
+        // Configuration des panneaux
+        setupDetailPanel();
+        setupBottomPanel();
+
+        setVisible(true);
     }
 
+    // Configuration du panneau de détails
+    private void setupDetailPanel() {
+        detailPanel = new JPanel();
+        detailPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        
+        // Labels pour afficher le nombre de comparaisons et le temps d'exécution
+        JLabel nbComparisonText = new JLabel("Current number of comparisons: ");
+        nbComparisonLabel = new JLabel("0");
+        detailPanel.add(nbComparisonText);
+        detailPanel.add(nbComparisonLabel);
+        
+        detailPanel.add(Box.createHorizontalStrut(40)); // Espacement horizontal
+        
+        JLabel execTimeText = new JLabel("Execution time: ");
+        execTimeLabel = new JLabel("0 (s)");
+        detailPanel.add(execTimeText);
+        detailPanel.add(execTimeLabel);
+
+        add(detailPanel, BorderLayout.NORTH);
+    }
+
+    // Configuration du panneau inférieur
+    private void setupBottomPanel() {
+        bottomPanel = new JPanel();
+        restart = new JButton("Choose another algorithm");
+        restart.addActionListener(this);
+        restart.setActionCommand("restart");
+        bottomPanel.add(restart);
+        
+        start = new JButton("Start Sorting");
+        start.addActionListener(this);
+        start.setActionCommand("start");
+        bottomPanel.add(start);
+
+        add(bottomPanel, BorderLayout.SOUTH);
+    }
+
+    // Met à jour le nombre de comparaisons affiché
+    public void updateNbComparison(int newValue) {
+        this.nbComparison = newValue;
+        nbComparisonLabel.setText(String.valueOf(this.nbComparison));
+    }
+
+    // Met à jour le temps d'exécution affiché
+    public void updateExecTime(double execTime) {
+        this.execTime = execTime;
+        execTimeLabel.setText(String.valueOf(this.execTime) + " (s)");
+    }
+
+    // Gestion des actions des boutons
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == restart) {
@@ -63,34 +100,44 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         if (e.getSource() == start) {
             AlgorithmWorker worker = new AlgorithmWorker(algorithm, tab);
             worker.execute();
-
+            updateNbComparison(algorithm.getNb_comparaison());
+            updateExecTime(algorithm.getExec_time());
         }
-    }  
+    }
 
+    // Redémarre l'application
     public void restart() {
         this.dispose();
         new StartPageGUI();
     }
 
     public static void main(String[] args) {
-        new StartPageGUI();
+        SwingUtilities.invokeLater(() -> new StartPageGUI());
     }
 
     @Override
     public void modelMisAJour(Object source) {
-        int [] tab=algorithm.getTab();
-        int index1=algorithm.getIndex1();
-        int index2=algorithm.getIndex2();
-        this.algorithmPanel.updateAndRepaint(tab,index1,index2);
-        
-        try{
-            if(tab.length<600){
+        updateNbComparison(algorithm.getNb_comparaison());
+        updateExecTime(algorithm.getExec_time());
+        int[] tab = algorithm.getTab();
+        int index1 = algorithm.getIndex1();
+        int index2 = algorithm.getIndex2();
+        this.algorithmPanel.updateAndRepaint(tab, index1, index2);
+
+        try {
+            if (tab.length < 100) {
+                //un long sleep pour bien voir les étapes de tri
+                Thread.sleep(30);
+            } else if (tab.length <= 300) {
+                Thread.sleep(10);
+            }
+            if (tab.length < 600) {
                 Thread.sleep(5);
-            }else{
+            } else {
                 Thread.sleep(1);
             }
-        }catch (Exception e) {
-            // TODO: handle exception
+        } catch (InterruptedException ex) {
+            ex.printStackTrace();
         }
     }
 }

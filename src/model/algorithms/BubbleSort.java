@@ -1,33 +1,32 @@
 package algorithms;
-public class BubbleSort extends Algorithm{
 
-    public String getName() {
-        return super.getName();
-    }
-
-    
-    public int getNb_comparison() {
-        return super.getNb_comparaison();
-    }
-
+public class BubbleSort extends Algorithm {
 
     public BubbleSort() {
         super("BubbleSort");
     }
 
-    //methode de tri à bulles:
+    public String getName() {
+        return super.getName();
+    }
+
+    public int getNb_comparison() {
+        return super.getNb_comparaison();
+    }
+
+    // methode de tri à bulles:
     @Override
     public int[] sort(int tab[]) {
 
-        long begin=System.nanoTime();
+        long begin = System.nanoTime();
         int size = tab.length;
-        
-        //pr stocker les resultats triés
+
+        // pr stocker les resultats triés
         int[] res = new int[size];
         for (int i = 0; i < res.length; i++) {
             res[i] = tab[i];
         }
-        
+
         int i, j, tmp;
         boolean swapped;
         for (i = 0; i < size - 1; i++) {
@@ -39,20 +38,20 @@ public class BubbleSort extends Algorithm{
                     res[j] = res[j + 1];
                     res[j + 1] = tmp;
                     swapped = true;
+                    super.setIndex1(j);
+                    super.setIndex2(j+1);
+                    super.setTab(res);
                 }
-                super.setNb_comparaison(super.getNb_comparaison()+1);
+                super.setNb_comparaison(super.getNb_comparaison() + 1);
             }
 
-            if (!swapped )
+            if (!swapped)
                 break;
 
-           
         }
-        long end=System.nanoTime();
-        super.setExec_time((end-begin)/1e9);
+        long end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
         return res;
     }
-
-
 
 }

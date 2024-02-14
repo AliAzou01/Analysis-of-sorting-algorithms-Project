@@ -14,8 +14,8 @@ public class BarChart extends JPanel {
 
     public BarChart(int[] tableau) {
         this.tableau = tableau;
-        this.index1 = 0;
-        this.index2 = 0;
+        this.index1 = -1;
+        this.index2 = -1;
     }
 
     @Override
@@ -34,19 +34,20 @@ public class BarChart extends JPanel {
 
         double scaleFactor = (double) height / maxValue;
 
+        // Dessin des barres en fonction des valeurs du tableau
         for (int i = 0; i < tableau.length; i++) {
             if (i == index1) {
-                g2d.setColor(RED_COLOR);
+                g2d.setColor(RED_COLOR); // Mettre la première barre en surbrillance en rouge
             } else if (i == index2) {
-                g2d.setColor(GREEN_COLOR);
+                g2d.setColor(GREEN_COLOR); // Mettre la deuxième barre en surbrillance en vert
             } else {
-                g2d.setColor(BLUE_COLOR);
+                g2d.setColor(BLUE_COLOR); // Barre par défaut en bleu
             }
-            int barHeight = (int) (tableau[i] * scaleFactor);
-            int x = i * barWidth;
-            int y = height - barHeight;
-            g2d.fillRect(x, y, barWidth, barHeight);
-        }
+            int barHeight = (int) (tableau[i] * scaleFactor); // Calcul de la hauteur de la barre
+            int x = i * barWidth; // Coordonnée X de la barre
+            int y = height - barHeight; // Coordonnée Y de la barre (inverse car le dessin commence en haut)
+            g2d.fillRect(x, y, barWidth, barHeight); // Dessin de la barre
+        } 
     }
 
     // Méthode pour mettre à jour le tableau et redessiner le panneau

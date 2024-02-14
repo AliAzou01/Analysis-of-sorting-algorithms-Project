@@ -1,4 +1,5 @@
 package algorithms;
+
 public class InsertionSort extends Algorithm {
 
     public InsertionSort() {
@@ -34,9 +35,11 @@ public class InsertionSort extends Algorithm {
                 res[i + 1] = res[i];
                 i--;
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
+                setIndex1(i);
             }
 
             res[i + 1] = key;
+            setTab(res);
         }
         long end = System.nanoTime();
 

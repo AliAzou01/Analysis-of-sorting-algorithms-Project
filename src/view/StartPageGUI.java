@@ -7,8 +7,8 @@ import java.awt.event.ActionListener;
 import algorithms.*;
 
 public class StartPageGUI extends JFrame implements ActionListener {
-    private static final int BUTTON_WIDTH = 200;
-    private static final int BUTTON_HEIGHT = 100;
+    private static final int BUTTON_WIDTH = 150;
+    private static final int BUTTON_HEIGHT = 50;
     private static final String MERGE_SORT = "MergeSort";
     private static final String INSERTION_SORT = "InsertionSort";
     private static final String BUBBLE_SORT = "BubbleSort";
@@ -29,7 +29,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
         setLocationRelativeTo(this);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-        Font font = new Font("Calibri", Font.PLAIN, 20);
+        Font font = new Font("Calibri", Font.PLAIN, 15);
 
         label = new JLabel("Please choose the algorithm you want to visualize the execution of");
         label.setFont(font);
@@ -51,7 +51,9 @@ public class StartPageGUI extends JFrame implements ActionListener {
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         buttonPanel.add(mergeSortButton);
-        // buttonPanel.add(insertionSortButton);
+        buttonPanel.add(insertionSortButton);
+        buttonPanel.add(bubbleSortButton);
+        buttonPanel.add(selectionSortButton);
 
         JPanel detailPanel = new JPanel();
         detailPanel.add(sizeLabel);
@@ -94,13 +96,13 @@ public class StartPageGUI extends JFrame implements ActionListener {
                 algorithm = new MergeSort();
                 break;
             case INSERTION_SORT:
-                //algorithm = new InsertionSort();
+                algorithm = new InsertionSort();
                 break;
             case BUBBLE_SORT:
-                //algorithm = new BubbleSort() ;
+                algorithm = new BubbleSort() ;
                 break;
             case SELECTION_SORT:
-                //algorithm = new SelectionSort() ;
+                algorithm = new SelectionSort() ;
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + e.getActionCommand());
