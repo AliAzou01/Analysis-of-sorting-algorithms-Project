@@ -20,6 +20,7 @@ public class SelectionSort extends Algorithm {
         for (int i = 0; i < res.length; i++) {
             res[i]=tab[i];
         }
+        super.setTab(res);
         int size = tab.length;
         for (int i = 0; i < size - 1; i++) {
             int min_idx = i;

@@ -26,7 +26,8 @@ public class BubbleSort extends Algorithm {
         for (int i = 0; i < res.length; i++) {
             res[i] = tab[i];
         }
-
+        super.setTab(res);
+        
         int i, j, tmp;
         boolean swapped;
         for (i = 0; i < size - 1; i++) {

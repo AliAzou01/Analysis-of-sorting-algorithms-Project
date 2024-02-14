@@ -26,6 +26,8 @@ public class InsertionSort extends Algorithm {
         for (int i = 0; i < res.length; i++) {
             res[i] = tab[i];
         }
+        super.setTab(res);
+        
         long begin = System.nanoTime();
         for (int j = 1; j < n; j++) {
             int key = res[j];
