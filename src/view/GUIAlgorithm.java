@@ -3,7 +3,7 @@ package view;
 import javax.swing.*;
 
 import model.algorithms.Algorithm;
-import model.generators.Random_Generator_optimised;
+import model.generators.*;
 import utils.EcouteurModele;
 
 import java.awt.*;
@@ -30,8 +30,8 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         this.algorithm = algorithm;
         algorithm.ajoutEcouteur(this);
 
-        Random_Generator_optimised g = new Random_Generator_optimised(sizeTab, disorderPercentage);
-        this.tab = g.swap_random();
+        MisplacedValueGenerator g = new MisplacedValueGenerator(sizeTab);
+        this.tab = g.generate();
         this.algorithmPanel = new BarChart(tab);
         add(algorithmPanel, BorderLayout.CENTER);
 

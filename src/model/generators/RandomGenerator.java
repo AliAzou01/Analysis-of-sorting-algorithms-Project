@@ -1,0 +1,126 @@
+package model.generators;
+
+import java.util.Random;
+
+public class RandomGenerator extends Generator implements ArrayGenerator{
+    private double disorderPercentage, realPercentage;
+    private int nb_differences;
+
+
+    public RandomGenerator(int size, double disorderPercentage) {
+        super(size);
+        this.disorderPercentage = disorderPercentage;
+        this.realPercentage = 0;
+        this.nb_differences = 0;
+        tab = new int[size];
+        for (int i = 0; i < size; i++) {
+            tab[i] = i;
+        }
+    }
+
+    private int[] swap_random() {
+
+        int res[] = new int[size];
+        //faire une copie du tableau trié (on utilise tab pour le calcul du desordre par la suite)
+        for (int i = 0; i < size; i++) {
+            res[i] = tab[i];
+        }
+
+        int idx1, idx2, progress = 0;
+        int nb_swaps = (int) ((disorderPercentage * size) / (100 * 2));// nombre minimum de permutation a effectuer 
+        Random rand = new Random();
+        //tant qu'on a pas atteint le pourcentage de desordre souhaité
+        while (!isAcceptablePercentage()) {
+
+            do {
+                idx1 = rand.nextInt(this.size);
+                idx2 = rand.nextInt(this.size);
+            } while (idx1 == idx2 || (res[idx1] == idx2 || res[idx2] == idx1));//choisir deux indices distinct et faire en sorte que la permutation n'emmene pas vers la position initial
+
+            int tmp = res[idx1];
+            res[idx1] = res[idx2];
+            res[idx2] = tmp;
+
+            progress++;
+            //apres avoir fini le nb min de permutation on effectue un calcul de pourcentage reel pour voir combien de permutation reste pour atteindre le pourcentage souhaité(pour ne pas effectuer "calculateRealPercentage(res);" plusieurs fois inutilement)
+            if(progress==(nb_swaps-nb_differences/2)){
+                calculateRealPercentage(res);
+                progress=0;//pour faire uniquement les permutations restantes
+            }
+
+        } 
+
+        return res;
+    }
+
+    public boolean isAcceptablePercentage() {
+        if (this.realPercentage <= disorderPercentage + 3 && this.realPercentage >= disorderPercentage - 3) {
+            return true;// vrai pour une valeur suffisamment proche du pourcentage demandé
+        }
+
+        return false;
+    }
+
+    public void calculateRealPercentage(int[] disorderedTable) {
+        realPercentage = 0;
+        nb_differences = 0;
+        for (int i = 0; i < disorderedTable.length; i++) {
+            if (disorderedTable[i] != tab[i]) {
+                nb_differences++;
+            }//nb de differences entre le tableau généré (disorderedTable) et le tableau initial (tab)
+        }
+
+        realPercentage = (nb_differences * 100) / (double) tab.length;//calcul du pourcentage reel
+
+    }
+
+
+
+    public double getDisorderPercentage() {
+        return disorderPercentage;
+    }
+
+    public void setDisorderPercentage(double disorderPercentage) {
+        this.disorderPercentage = disorderPercentage;
+    }
+
+    public double getRealPercentage() {
+        return realPercentage;
+    }
+
+    public void setRealPercentage(double realPercentage) {
+        this.realPercentage = realPercentage;
+    }
+
+    public int getNb_differences() {
+        return nb_differences;
+    }
+
+    public void setNb_differences(int nb_differences) {
+        this.nb_differences = nb_differences;
+    }
+
+    public static void main(String[] args) {
+        RandomGenerator gen = new RandomGenerator(100, 100);
+        int res[] = gen.swap_random();
+
+        System.out.println("real percentage = " + gen.getRealPercentage());
+
+        // System.out.print("[ ");
+        // for (int i = 0; i < res.length; i++) {
+        // System.out.print(res[i]+",");
+        // }
+        // System.out.println(" ]");
+        // System.out.print("[ ");
+        // for (int i = 0; i < res.length; i++) {
+        // System.out.print(gen.getTab()[i]+",");
+        // }
+        // System.out.println(" ]");
+    }
+
+    @Override
+    public int[] generate() {
+       return this.swap_random();
+    }
+
+}
