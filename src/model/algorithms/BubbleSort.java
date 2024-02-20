@@ -1,4 +1,4 @@
-package algorithms;
+package model.algorithms;
 
 public class BubbleSort extends Algorithm {
 

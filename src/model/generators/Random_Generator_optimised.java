@@ -1,4 +1,4 @@
-package generators;
+package model.generators;
 import java.util.Random;
 
 public class Random_Generator_optimised {

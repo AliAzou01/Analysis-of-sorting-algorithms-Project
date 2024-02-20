@@ -1,4 +1,4 @@
-package generators;
+package model.generators;
 
 import java.util.HashSet;
 import java.util.Random;

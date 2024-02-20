@@ -1,6 +1,7 @@
+package model;
 import java.util.ArrayList;
-import algorithms.*;
-import generators.*;
+import model.algorithms.*;
+import model.generators.*;
 
 public class Main{
 

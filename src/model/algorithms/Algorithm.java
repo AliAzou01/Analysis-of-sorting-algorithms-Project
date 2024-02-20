@@ -1,4 +1,4 @@
-package algorithms;
+package model.algorithms;
 
 import utils.AbstractModeleEcoutable;
 import utils.EcouteurModele;

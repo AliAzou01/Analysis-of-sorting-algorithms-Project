@@ -1,4 +1,4 @@
-package algorithms;
+package model.algorithms;
 public class SelectionSort extends Algorithm {
 
     public String getName() {

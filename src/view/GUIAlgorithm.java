@@ -2,8 +2,8 @@ package view;
 
 import javax.swing.*;
 
-import algorithms.Algorithm;
-import generators.Random_Generator_optimised;
+import model.algorithms.Algorithm;
+import model.generators.Random_Generator_optimised;
 import utils.EcouteurModele;
 
 import java.awt.*;
