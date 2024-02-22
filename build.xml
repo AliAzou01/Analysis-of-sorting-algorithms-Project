@@ -1,0 +1,93 @@
+<project name="Random_Generator_Optimised" default="run" basedir=".">
+    <property name="app.name" value="Random_Generator"/>
+    <property name="app.version" value="0.1"/>
+    <property name="app.fullname" value="${app.name}-${app.version}"/>
+    <property name="docs.home" value="${basedir}/docs"/>
+    <property name="dist.home" value="${basedir}/dist"/>
+    <property name="src.home" value="${basedir}/src"/>
+    <property name="build.home" value="${basedir}/build"/>
+    <property name="lib.home" value="${basedir}/lib"/>
+    <!-- /<property name="python" value="src/model/python"/> -->
+    <property name="javac.encoding" value="UTF-8"/>
+
+    <!-- Compile options -->
+    <property name="compile.debug" value="true"/>
+    <property name="compile.deprecation" value="false"/>
+    <property name="compile.optimize" value="true"/>
+
+    <!-- Only clean and compile -->
+    <target name="all" depends="clean,compile" description="Clean build and dist directories, then compile"/>
+
+    <!-- Clean target -->
+    <target name="clean" description="Delete old build and dist directories">
+        <delete dir="${build.home}"/>
+        <delete dir="${dist.home}"/>
+        <delete file="${src.home}/model/stats.txt"/>
+        <delete file="${src.home}/model/stats.csv"/>
+    </target>
+
+    <!-- Prepare target -->
+    <target name="prepare">
+        <mkdir dir="${build.home}"/>
+        <mkdir dir="${dist.home}"/>
+    </target>
+
+    <!-- Compile target -->
+    <target name="compile" depends="prepare" description="Compile Java sources">
+        <javac srcdir="${src.home}" destdir="${build.home}" debug="${compile.debug}" deprecation="${compile.deprecation}" optimize="${compile.optimize}" includeantruntime="false" encoding="${javac.encoding}"/>
+        
+        <!-- Copy application resources -->
+        <copy todir="${build.home}">
+            <fileset dir="${src.home}" excludes="**/*.java"/>
+        </copy>
+    </target>
+
+    <!-- Javadoc generation -->
+    <target name="javadoc" depends="compile" description="Create JavaDoc API documentation">
+        <mkdir dir="${dist.home}/docs/api"/>
+        <javadoc sourcepath="${src.home}" destdir="${dist.home}/docs/api" packagenames="*">
+            <classpath>
+                <fileset dir="${lib.home}">
+                    <include name="**/*.jar"/>
+                </fileset>
+            </classpath>
+        </javadoc>
+    </target>
+
+    <!-- Dist target -->
+    <target name="dist" depends="clean,compile,javadoc" description="Create binary distribution">
+        <!-- Create application JAR file -->
+        <copy todir="${dist.home}/lib">
+            <fileset dir="${lib.home}"/>
+        </copy>
+        <jar jarfile="${dist.home}/${app.fullname}.jar" basedir="${build.home}">
+            <manifest>
+                <attribute name="Main-Class" value="model.generation"/>
+            </manifest>
+
+        </jar>
+    </target>
+
+ 
+
+    <!-- Run target -->
+    <target name="run_bash" depends="dist">
+        <exec executable="bash" failonerror="true">
+            <arg line="${src.home}/model/generation.sh ${build.home}"/>
+        </exec>
+    </target>
+
+    <target name="run_convertion_file" depends="run_bash">
+        <exec executable="python" failonerror="true">
+            <arg line="${src.home}/model/file.py"/>
+        </exec>
+    </target>
+
+    <target name="run" depends="run_bash, run_convertion_file">
+        <exec executable="python3" failonerror="true">
+            <arg line="${src.home}/model/Graphe.py  ${src.home}"/>
+            
+        </exec>
+    </target>
+
+</project>

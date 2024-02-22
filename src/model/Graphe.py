@@ -1,6 +1,8 @@
-
+# -*- coding: utf-8 -*-
+import sys
 import csv
 import matplotlib.pyplot as plt
+
 
 # Fonction pour lire les données à partir du fichier CSV
 def lire_donnees_csv(nom_fichier):
@@ -38,7 +40,8 @@ def creer_figures_par_desordre(algorithmes):
 
     # Pour chaque pourcentage de désordre on créer une figure 
     for pourcentage in pourcentages_desordre:
-        fig, axes = plt.subplots(2, 1, figsize=(15, 17))  #c'est pour créer une figure avec deux sous-graphiques (temps pris et NbInstructions)
+        #c'est pour créer une figure avec deux sous-graphiques (temps pris et NbInstructions)
+        fig, axes = plt.subplots(2, 1, figsize=(15, 17))  
 
         for algorithme, data in algorithmes.items():
             if pourcentage in data['pourcentage_desordre']:
@@ -49,7 +52,7 @@ def creer_figures_par_desordre(algorithmes):
                 
                 
                 # Temps pris
-                axes[0].plot([data['tailles_listes'][i] for i in indices], [data['temps_pris_liste'][i] for i in indices], marker='o', linestyle='-', label=f"{algorithme}")
+                axes[0].plot([data['tailles_listes'][i] for i in indices], [data['temps_pris_liste'][i] for i in indices], marker='o', linestyle='-', label="{}".format(algorithme))
 
                 #c'est pour forcer les graduations de l'axe x à utiliser les tailles de liste exactes
                 axes[0].set_xticks([data['tailles_listes'][i] for i in indices])
@@ -59,14 +62,14 @@ def creer_figures_par_desordre(algorithmes):
                 for i in indices:
                     print(data['Nb_Instructions_liste'][i]) 
                 # Nombre d'instructions
-                axes[1].plot([data['tailles_listes'][i] for i in indices], [data['Nb_Instructions_liste'][i] for i in indices], marker='x', linestyle='--', label=f"{algorithme}")
+                axes[1].plot([data['tailles_listes'][i] for i in indices], [data['Nb_Instructions_liste'][i] for i in indices], marker='x', linestyle='--', label="{}".format(algorithme))
 
                 #c'est pour forcer les graduations de l'axe x à utiliser les tailles de liste exactes
                 axes[1].set_xticks([data['tailles_listes'][i] for i in indices])
                 axes[1].set_xticklabels([str(data['tailles_listes'][i]) for i in indices])
 
         
-        fig.suptitle(f'Performance des algorithmes pour un désordre de {pourcentage}%')
+        fig.suptitle('Performance des algorithmes pour un désordre de {}%'.format(pourcentage))
         axes[0].set_title('Temps pris par algorithme en fonction de la taille de la liste')
         axes[0].set_xlabel('Taille de la liste')
         axes[0].set_ylabel('Temps pris (seconds)')
@@ -79,7 +82,9 @@ def creer_figures_par_desordre(algorithmes):
 
         plt.show()
 if __name__ == "__main__":
-    fichier_csv = "stats.csv"
-    
+    #récuperer le premier argument passé dans le build.xml
+    chemin = sys.argv[1]
+    fichier_csv = '{}/model/stats.csv'.format(chemin)
+   
     donnees_algorithmes = lire_donnees_csv(fichier_csv)
     creer_figures_par_desordre(donnees_algorithmes)

@@ -1,13 +1,16 @@
-package model;
 import java.util.ArrayList;
-import model.algorithms.*;
-import model.generators.*;
+import algorithms.*;
+import generators.*;
 
 public class Main{
 
     public static void main(String[] args) {
 
-
+        // Vérifier s'il y a suffisamment d'arguments
+        if (args.length < 2) {
+            System.out.println("Usage: java Main <size> <disorder_percentage>");
+            return;
+        }
 
         SelectionSort selection = new SelectionSort();
         BubbleSort bubble = new BubbleSort();
@@ -24,7 +27,7 @@ public class Main{
         int size = Integer.parseInt(args[0]);
         int disorder_percentage = Integer.parseInt(args[1]);
 
-        Random_Generator_Optimised_v2 gen = new Random_Generator_Optimised_v2(size,disorder_percentage);
+        Random_Generator_Optimised gen = new Random_Generator_Optimised(size,disorder_percentage);
 
         int[] tab = gen.swap_random();
         selection.sort(tab);
