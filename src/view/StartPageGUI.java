@@ -14,10 +14,11 @@ public class StartPageGUI extends JFrame implements ActionListener {
     private static final String BUBBLE_SORT = "BubbleSort";
     private static final String SELECTION_SORT = "SelectionSort";
     private static final String SHELL_SORT = "ShellSort";
+    private static final String QUICK_SORT="QuickSort";
 
 
 
-    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton,shellSortButton;
+    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton,shellSortButton,quickSortButton;
     private JLabel label;
     private JTextField sizeTextField;
     private JTextField disorderPercentageTextField;
@@ -45,6 +46,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
         bubbleSortButton = createButton(BUBBLE_SORT, font);
         selectionSortButton = createButton(SELECTION_SORT, font);
         shellSortButton = createButton(SHELL_SORT, font);
+        quickSortButton= createButton(QUICK_SORT, font);
 
 
         JLabel sizeLabel = new JLabel("Enter the size of the table:");
@@ -60,6 +62,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
         buttonPanel.add(bubbleSortButton);
         buttonPanel.add(selectionSortButton);
         buttonPanel.add(shellSortButton);
+        buttonPanel.add(quickSortButton);
 
         JPanel detailPanel = new JPanel();
         detailPanel.add(sizeLabel);
@@ -113,7 +116,10 @@ public class StartPageGUI extends JFrame implements ActionListener {
             case SHELL_SORT:
                 algorithm=new ShellSort();
                 break;
-            default:
+            case QUICK_SORT:
+                algorithm=new QuickSort();
+                break;
+                default:
                 throw new IllegalStateException("Unexpected value: " + e.getActionCommand());
         }
         try {
