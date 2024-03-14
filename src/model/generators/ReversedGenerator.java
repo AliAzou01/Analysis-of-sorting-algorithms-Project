@@ -2,9 +2,9 @@ package model.generators;
 
 import java.util.Arrays;
 
-public class ReversedArrayGenerator extends Generator implements ArrayGenerator {
+public class ReversedGenerator extends Generator implements ArrayGenerator {
 
-    public ReversedArrayGenerator(int size) {
+    public ReversedGenerator(int size) {
         super(size);
     }
 

@@ -1,4 +1,5 @@
 package view;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -14,14 +15,13 @@ public class StartPageGUI extends JFrame implements ActionListener {
     private static final String BUBBLE_SORT = "BubbleSort";
     private static final String SELECTION_SORT = "SelectionSort";
     private static final String SHELL_SORT = "ShellSort";
-    private static final String QUICK_SORT="QuickSort";
+    private static final String QUICK_SORT = "QuickSort";
+    private static final String[] GENERATOR_TYPES = {"Random generator", "MissPlacedValue generator", "Reversed generator", "Repeated generator"};
 
-
-
-    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton,shellSortButton,quickSortButton;
-    private JLabel label;
-    private JTextField sizeTextField;
-    private JTextField disorderPercentageTextField;
+    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton, shellSortButton, quickSortButton;
+    private JLabel label, generatorLabel;
+    private JTextField sizeTextField, disorderPercentageTextField;
+    private JComboBox<String> generatorComboBox;
 
     public StartPageGUI() {
         createAndShowGUI();
@@ -46,8 +46,11 @@ public class StartPageGUI extends JFrame implements ActionListener {
         bubbleSortButton = createButton(BUBBLE_SORT, font);
         selectionSortButton = createButton(SELECTION_SORT, font);
         shellSortButton = createButton(SHELL_SORT, font);
-        quickSortButton= createButton(QUICK_SORT, font);
+        quickSortButton = createButton(QUICK_SORT, font);
 
+        generatorLabel = new JLabel("Select generator type:");
+        generatorComboBox = new JComboBox<>(GENERATOR_TYPES);
+        generatorComboBox.setFont(font);
 
         JLabel sizeLabel = new JLabel("Enter the size of the table:");
         JLabel disorderPercentageLabel = new JLabel("Enter the percentage of disorder:");
@@ -64,6 +67,10 @@ public class StartPageGUI extends JFrame implements ActionListener {
         buttonPanel.add(shellSortButton);
         buttonPanel.add(quickSortButton);
 
+        JPanel generatorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        generatorPanel.add(generatorLabel);
+        generatorPanel.add(generatorComboBox);
+
         JPanel detailPanel = new JPanel();
         detailPanel.add(sizeLabel);
         detailPanel.add(sizeTextField);
@@ -76,7 +83,8 @@ public class StartPageGUI extends JFrame implements ActionListener {
         mainPanel.add(labelPanel);
         mainPanel.add(Box.createVerticalStrut(20));
         mainPanel.add(buttonPanel);
-        mainPanel.add(Box.createVerticalGlue());
+        mainPanel.add(Box.createVerticalStrut(20));
+        mainPanel.add(generatorPanel);
         mainPanel.add(Box.createVerticalStrut(20));
         mainPanel.add(detailPanel);
         mainPanel.add(Box.createVerticalGlue());
@@ -100,6 +108,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
         Algorithm algorithm = null;
         int sizeTab;
         int disorderPercentage;
+        String generatorType = (String) generatorComboBox.getSelectedItem();
         switch (e.getActionCommand()) {
             case MERGE_SORT:
                 algorithm = new MergeSort();
@@ -108,18 +117,18 @@ public class StartPageGUI extends JFrame implements ActionListener {
                 algorithm = new InsertionSort();
                 break;
             case BUBBLE_SORT:
-                algorithm = new BubbleSort() ;
+                algorithm = new BubbleSort();
                 break;
             case SELECTION_SORT:
-                algorithm = new SelectionSort() ;
+                algorithm = new SelectionSort();
                 break;
             case SHELL_SORT:
-                algorithm=new ShellSort();
+                algorithm = new ShellSort();
                 break;
             case QUICK_SORT:
-                algorithm=new QuickSort();
+                algorithm = new QuickSort();
                 break;
-                default:
+            default:
                 throw new IllegalStateException("Unexpected value: " + e.getActionCommand());
         }
         try {
@@ -129,7 +138,8 @@ public class StartPageGUI extends JFrame implements ActionListener {
                 throw new NumberFormatException();
             }
             dispose();
-            GUIAlgorithm window = new GUIAlgorithm(algorithm, sizeTab, disorderPercentage);
+            // Pass generatorType to GUIAlgorithm constructor
+            GUIAlgorithm window = new GUIAlgorithm(algorithm, sizeTab, disorderPercentage, generatorType);
             window.setVisible(true);
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(this, "Please enter valid integer values for size and percentage.", "Input Error", JOptionPane.ERROR_MESSAGE);

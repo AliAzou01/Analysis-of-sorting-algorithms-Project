@@ -16,11 +16,12 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
     private JLabel nbComparisonLabel, execTimeLabel;
     private int nbComparison;
     private double execTime;
+    private String genType;
 
     private Algorithm algorithm;
     private int[] tab;
 
-    public GUIAlgorithm(Algorithm algorithm, int sizeTab, int disorderPercentage) {
+    public GUIAlgorithm(Algorithm algorithm, int sizeTab, int disorderPercentage, String genType) {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1250, 700);
         setTitle(algorithm.getName());
@@ -29,8 +30,26 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
 
         this.algorithm = algorithm;
         algorithm.ajoutEcouteur(this);
+        this.genType=genType;
+        Generator g;
+        switch (genType) {
+            case "Random generator":
+                g = new RandomGenerator(sizeTab, disorderPercentage);
+                break;
+            case "MissPlacedValue generator":
+                g = new MisplacedValueGenerator(sizeTab);
+                break;
+            case "Reversed generator":
+                g = new ReversedGenerator(sizeTab);
+                break;
+            case "Repeated generator":
+                g = new RepeatedGenerator(sizeTab);
+                break;
 
-        MisplacedValueGenerator g = new MisplacedValueGenerator(sizeTab);
+            default:
+                g = new RandomGenerator(sizeTab, disorderPercentage);
+                break;
+        }
         this.tab = g.generate();
         this.algorithmPanel = new BarChart(tab);
         add(algorithmPanel, BorderLayout.CENTER);
@@ -46,22 +65,33 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
     private void setupDetailPanel() {
         detailPanel = new JPanel();
         detailPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
-        
+
         // Labels pour afficher le nombre de comparaisons et le temps d'exécution
         JLabel nbComparisonText = new JLabel("Current number of comparisons: ");
         nbComparisonLabel = new JLabel("0");
         detailPanel.add(nbComparisonText);
         detailPanel.add(nbComparisonLabel);
-        
+
         detailPanel.add(Box.createHorizontalStrut(40)); // Espacement horizontal
-        
+
         JLabel execTimeText = new JLabel("Execution time: ");
         execTimeLabel = new JLabel("0 (s)");
         detailPanel.add(execTimeText);
         detailPanel.add(execTimeLabel);
 
         add(detailPanel, BorderLayout.NORTH);
-    }
+detailPanel.add(Box.createHorizontalStrut(40));
+         // Ajout d'un JLabel pour afficher le type de générateur choisi    
+    JLabel generatorTypeLabel = new JLabel("\tGenerator type: ");
+    JLabel generatorTypeValueLabel = new JLabel();
+    detailPanel.add(generatorTypeLabel);
+    detailPanel.add(generatorTypeValueLabel); 
+
+    add(detailPanel, BorderLayout.NORTH);
+    generatorTypeValueLabel.setText(genType);
+}
+
+    // Configuration du type de générateur choisi
 
     // Configuration du panneau inférieur
     private void setupBottomPanel() {
@@ -70,7 +100,7 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         restart.addActionListener(this);
         restart.setActionCommand("restart");
         bottomPanel.add(restart);
-        
+
         start = new JButton("Start Sorting");
         start.addActionListener(this);
         start.setActionCommand("start");
@@ -126,13 +156,13 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
 
         try {
             if (tab.length < 100) {
-                //un long sleep pour bien voir les étapes de tri
+                // un long sleep pour bien voir les étapes de tri
                 Thread.sleep(30);
             } else if (tab.length <= 300) {
-                Thread.sleep(10);
+                Thread.sleep(1);
             }
             if (tab.length < 600) {
-                Thread.sleep(5);
+                Thread.sleep(1);
             } else {
                 Thread.sleep(1);
             }
