@@ -13,4 +13,6 @@ public abstract class Generator {
         return this.tab;
     }
 
+    public abstract int[] generate(); 
+    
 }

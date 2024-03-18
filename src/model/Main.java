@@ -1,7 +1,7 @@
+package model;
 import java.util.ArrayList;
-import algorithms.*;
-import generators.*;
-
+import model.algorithms.*;
+import model.generators.*;
 public class Main{
 
     public static void main(String[] args) {
@@ -27,15 +27,15 @@ public class Main{
         int size = Integer.parseInt(args[0]);
         int disorder_percentage = Integer.parseInt(args[1]);
 
-        Random_Generator_Optimised gen = new Random_Generator_Optimised(size,disorder_percentage);
+        RandomGenerator gen = new RandomGenerator(size,disorder_percentage);
 
-        int[] tab = gen.swap_random();
+        int[] tab = gen.generate();
         selection.sort(tab);
         
         for (Algorithm a : algos) {
             a.sort(tab);
             // Imprimer les informations au format CSV
-            System.out.println(a.getName() + "\t" + gen.getSize() + "\t" + gen.getDisorder_percentage() + "\t\t\t" + a.getExec_time() + "\t" + a.getNb_comparaison());
+            System.out.println(a.getName() + "\t" + gen.getTab().length + "\t" + gen.getDisorderPercentage() + "\t\t\t" + a.getExec_time() + "\t" + a.getNb_comparaison());
         }
 
         
