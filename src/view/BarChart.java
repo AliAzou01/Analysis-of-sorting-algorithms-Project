@@ -21,10 +21,10 @@ public class BarChart extends JPanel {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
-        int width = 1250; // Récupérer la largeur du JPanel
+        double width = 1250; // Récupérer la largeur du JPanel
         int height = 600; // Récupérer la hauteur du JPanel
 
-        int barWidth = width / tableau.length;
+        double barWidth = width / tableau.length;
 
         int maxValue = Integer.MIN_VALUE;
         for (int value : tableau) {
@@ -45,9 +45,9 @@ public class BarChart extends JPanel {
                 g2d.setColor(BLUE_COLOR); // Barre par défaut en bleu
             }
             int barHeight = (int) (tableau[i] * scaleFactor); // Calcul de la hauteur de la barre
-            int x = i * barWidth; // Coordonnée X de la barre
-            int y = height - barHeight; // Coordonnée Y de la barre (inverse car le dessin commence en haut)
-            g2d.fillRect(x, y, barWidth, barHeight); // Dessin de la barre
+            double x = i * barWidth; // Coordonnée X de la barre
+            double y = height - barHeight; // Coordonnée Y de la barre (inverse car le dessin commence en haut)
+            g2d.fillRect((int)x, (int)y, (int)barWidth, barHeight); // Dessin de la barre
         }
     }
 
