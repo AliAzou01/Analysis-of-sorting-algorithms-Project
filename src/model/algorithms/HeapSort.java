@@ -1,0 +1,81 @@
+package model.algorithms;
+
+public class HeapSort extends Algorithm {
+
+    public HeapSort() {
+        super("HeapSort");
+    }
+
+    public String getName() {
+        return super.getName();
+    }
+
+    public int getNb_comparison() {
+        return super.getNb_comparaison();
+    }
+
+    //la methode de tri
+    @Override
+    public int[] sort(int tab[]) {
+        long begin = System.nanoTime();
+        int size = tab.length;
+        
+        //copie le tableau
+        int[] res = new int[size];
+        for (int i = 0; i < res.length; i++) {
+            res[i] = tab[i];
+        }
+        super.setTab(res);
+
+        super.setNb_comparaison(0);
+        //construire le tas
+        for (int i = size / 2 - 1; i >= 0; i--) {
+            heap(res, size, i);
+        }
+
+        //extraction des éléments du tas un par un
+        for (int i = size - 1; i > 0; i--) {
+            // Échange la racine avec le dernier
+            int temp = res[0];
+            res[0] = res[i];
+            res[i] = temp;
+            super.setIndex1(0);
+            super.setIndex2(i);
+            super.setTab(res);
+
+            //reduire le tas
+            heap(res, i, 0);
+        }
+
+        long end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
+        return res;
+    }
+
+    void heap(int arr[], int N, int i) {
+        int largest = i;
+        int l = 2 * i + 1;
+        int r = 2 * i + 2;
+
+        if (l < N) {
+            super.setNb_comparaison(super.getNb_comparaison() + 1); 
+            if (arr[l] > arr[largest])
+                largest = l;
+        }
+
+        if (r < N) {
+            super.setNb_comparaison(super.getNb_comparaison() + 1); 
+            if (arr[r] > arr[largest])
+                largest = r;
+        }
+
+        if (largest != i) {
+            int swap = arr[i];
+            arr[i] = arr[largest];
+            arr[largest] = swap;
+            heap(arr, N, largest);
+        }
+    }
+
+    
+}

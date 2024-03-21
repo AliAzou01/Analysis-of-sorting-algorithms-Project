@@ -16,9 +16,11 @@ public class StartPageGUI extends JFrame implements ActionListener {
     private static final String SELECTION_SORT = "SelectionSort";
     private static final String SHELL_SORT = "ShellSort";
     private static final String QUICK_SORT = "QuickSort";
+    private static final String HEAP_SORT="HeapSort";
+
     private static final String[] GENERATOR_TYPES = {"Random generator", "MissPlacedValue generator", "Reversed generator", "Repeated generator"};
 
-    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton, shellSortButton, quickSortButton;
+    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton, shellSortButton, quickSortButton,heapSortButton;
     private JLabel label, generatorLabel;
     private JTextField sizeTextField, disorderPercentageTextField;
     private JComboBox<String> generatorComboBox;
@@ -47,6 +49,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
         selectionSortButton = createButton(SELECTION_SORT, font);
         shellSortButton = createButton(SHELL_SORT, font);
         quickSortButton = createButton(QUICK_SORT, font);
+        heapSortButton=createButton(HEAP_SORT, font);
 
         generatorLabel = new JLabel("Select generator type:");
         generatorComboBox = new JComboBox<>(GENERATOR_TYPES);
@@ -66,6 +69,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
         buttonPanel.add(selectionSortButton);
         buttonPanel.add(shellSortButton);
         buttonPanel.add(quickSortButton);
+        buttonPanel.add(heapSortButton);
 
         JPanel generatorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         generatorPanel.add(generatorLabel);
@@ -127,6 +131,9 @@ public class StartPageGUI extends JFrame implements ActionListener {
                 break;
             case QUICK_SORT:
                 algorithm = new QuickSort();
+                break;
+            case HEAP_SORT:
+                algorithm=new HeapSort();
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + e.getActionCommand());
