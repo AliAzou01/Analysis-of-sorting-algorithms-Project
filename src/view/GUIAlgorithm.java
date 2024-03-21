@@ -17,7 +17,6 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
     private int nbComparison;
     private double execTime;
     private String genType;
-
     private Algorithm algorithm;
     private int[] tab;
 

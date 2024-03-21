@@ -15,6 +15,7 @@ public class SelectionSort extends Algorithm {
 
     @Override
     public int[] sort(int tab[]) {
+        super.setNb_comparaison(0);
         long begin = System.nanoTime();
         int[] res = new int[tab.length];
         for (int i = 0; i < res.length; i++) {

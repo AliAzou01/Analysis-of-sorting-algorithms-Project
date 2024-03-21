@@ -21,6 +21,7 @@ public class MergeSort extends Algorithm {
     }
 
     public int[] sort(int[] tab) {
+        super.setNb_comparaison(0);
         this.tab = new int[tab.length];
         for (int i = 0; i < tab.length; i++) {
             this.tab[i] = tab[i];

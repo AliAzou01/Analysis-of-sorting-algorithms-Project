@@ -54,6 +54,11 @@ public class RandomGenerator extends Generator implements ArrayGenerator{
     }
 
     public boolean isAcceptablePercentage() {
+        if(size<20){
+            if (this.realPercentage <= disorderPercentage + 20 && this.realPercentage >= disorderPercentage - 20) {
+                return true;// vrai pour une valeur suffisamment proche du pourcentage demandé
+            }
+        }
         if (this.realPercentage <= disorderPercentage + 3 && this.realPercentage >= disorderPercentage - 3) {
             return true;// vrai pour une valeur suffisamment proche du pourcentage demandé
         }

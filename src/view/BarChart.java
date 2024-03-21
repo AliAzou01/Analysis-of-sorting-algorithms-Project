@@ -6,8 +6,6 @@ public class BarChart extends JPanel {
     private int[] tableau;
     private int index1;
     private int index2;
-    private final int width=1250;
-    private final int height=600;
     private static final Color BLUE_COLOR = Color.BLUE;
     private static final Color RED_COLOR = Color.RED;
     private static final Color GREEN_COLOR = Color.GREEN;
@@ -22,6 +20,9 @@ public class BarChart extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
+
+        int width = 1250; // Récupérer la largeur du JPanel
+        int height = 600; // Récupérer la hauteur du JPanel
 
         int barWidth = width / tableau.length;
 
@@ -47,12 +48,11 @@ public class BarChart extends JPanel {
             int x = i * barWidth; // Coordonnée X de la barre
             int y = height - barHeight; // Coordonnée Y de la barre (inverse car le dessin commence en haut)
             g2d.fillRect(x, y, barWidth, barHeight); // Dessin de la barre
-        } 
+        }
     }
 
     // Méthode pour mettre à jour le tableau et redessiner le panneau
     public void updateAndRepaint(int[] tableau, int index1, int index2) {
-    
         this.tableau = tableau;
         this.index1 = index1;
         this.index2 = index2;

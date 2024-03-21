@@ -17,7 +17,7 @@ public class BubbleSort extends Algorithm {
     // methode de tri à bulles:
     @Override
     public int[] sort(int tab[]) {
-
+        super.setNb_comparaison(0);
         long begin = System.nanoTime();
         int size = tab.length;
 

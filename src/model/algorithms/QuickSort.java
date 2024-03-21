@@ -19,6 +19,7 @@ public class QuickSort extends Algorithm {
     }
 
     public int[] sort(int[] tab) {
+        super.setNb_comparaison(0);
         int n = tab.length;
         int[] res = new int[tab.length];
 
