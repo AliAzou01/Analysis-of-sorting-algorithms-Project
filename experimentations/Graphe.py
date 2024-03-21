@@ -41,7 +41,7 @@ def creer_figures_par_desordre(algorithmes):
     # Pour chaque pourcentage de désordre on créer une figure 
     for pourcentage in pourcentages_desordre:
         #c'est pour créer une figure avec deux sous-graphiques (temps pris et NbInstructions)
-        fig, axes = plt.subplots(3, 1, figsize=(15, 17))  
+        fig, axes = plt.subplots(2, 1, figsize=(15, 17))  
 
         for algorithme, data in algorithmes.items():
             if pourcentage in data['pourcentage_desordre']:
