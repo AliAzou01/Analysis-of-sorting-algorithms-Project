@@ -42,7 +42,7 @@ public class RadixSort extends Algorithm {
         }
 
         long end = System.nanoTime();
-        super.setExec_time((end - begin) / 1e9);
+        super.setExec_time((end - begin) / (long)1e9);
         super.setTab(res); 
         return res;
     }

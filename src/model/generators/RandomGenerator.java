@@ -105,23 +105,6 @@ public class RandomGenerator extends Generator implements ArrayGenerator{
         this.nb_differences = nb_differences;
     }
 
-    public static void main(String[] args) {
-        RandomGenerator gen = new RandomGenerator(100, 100);
-        int res[] = gen.swap_random();
-
-        System.out.println("real percentage = " + gen.getRealPercentage());
-
-        // System.out.print("[ ");
-        // for (int i = 0; i < res.length; i++) {
-        // System.out.print(res[i]+",");
-        // }
-        // System.out.println(" ]");
-        // System.out.print("[ ");
-        // for (int i = 0; i < res.length; i++) {
-        // System.out.print(gen.getTab()[i]+",");
-        // }
-        // System.out.println(" ]");
-    }
 
     @Override
     public int[] generate() {

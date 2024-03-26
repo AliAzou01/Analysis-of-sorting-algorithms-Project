@@ -1,7 +1,5 @@
 package model.generators;
 
-import java.util.Arrays;
-
 public class ReversedGenerator extends Generator implements ArrayGenerator {
 
     public ReversedGenerator(int size) {

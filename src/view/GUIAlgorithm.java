@@ -9,6 +9,13 @@ import utils.EcouteurModele;
 import java.awt.*;
 import java.awt.event.*;
 
+/**
+ * Cette classe représente l'interface graphique pour visualiser l'exécution
+ * d'un algorithme de tri.
+ * Elle permet à l'utilisateur de choisir un algorithme, de spécifier les
+ * détails de la génération du tableau à trier,
+ * et d'afficher les étapes de tri ainsi que les statistiques d'exécution.
+ */
 public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurModele {
     private BarChart algorithmPanel;
     private JPanel bottomPanel, detailPanel;
@@ -20,6 +27,16 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
     private Algorithm algorithm;
     private int[] tab;
 
+    /**
+     * Constructeur de la classe GUIAlgorithm.
+     * Initialise et affiche l'interface graphique pour visualiser l'exécution de
+     * l'algorithme de tri.
+     * 
+     * @param algorithm          L'algorithme de tri à exécuter.
+     * @param sizeTab            La taille du tableau à trier.
+     * @param disorderPercentage Le pourcentage de désordre initial dans le tableau.
+     * @param genType            Le type de générateur de tableau choisi.
+     */
     public GUIAlgorithm(Algorithm algorithm, int sizeTab, int disorderPercentage, String genType) {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(1250, 700);
@@ -29,7 +46,7 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
 
         this.algorithm = algorithm;
         algorithm.ajoutEcouteur(this);
-        this.genType=genType;
+        this.genType = genType;
         Generator g;
         switch (genType) {
             case "Random generator":
@@ -79,16 +96,16 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
         detailPanel.add(execTimeLabel);
 
         add(detailPanel, BorderLayout.NORTH);
-detailPanel.add(Box.createHorizontalStrut(40));
-         // Ajout d'un JLabel pour afficher le type de générateur choisi    
-    JLabel generatorTypeLabel = new JLabel("\tGenerator type: ");
-    JLabel generatorTypeValueLabel = new JLabel();
-    detailPanel.add(generatorTypeLabel);
-    detailPanel.add(generatorTypeValueLabel); 
+        detailPanel.add(Box.createHorizontalStrut(40));
+        // Ajout d'un JLabel pour afficher le type de générateur choisi
+        JLabel generatorTypeLabel = new JLabel("\tGenerator type: ");
+        JLabel generatorTypeValueLabel = new JLabel();
+        detailPanel.add(generatorTypeLabel);
+        detailPanel.add(generatorTypeValueLabel);
 
-    add(detailPanel, BorderLayout.NORTH);
-    generatorTypeValueLabel.setText(genType);
-}
+        add(detailPanel, BorderLayout.NORTH);
+        generatorTypeValueLabel.setText(genType);
+    }
 
     // Configuration du type de générateur choisi
 
@@ -144,6 +161,13 @@ detailPanel.add(Box.createHorizontalStrut(40));
         SwingUtilities.invokeLater(() -> new StartPageGUI());
     }
 
+    /**
+     * Méthode invoquée lorsqu'un modèle observé est mis à jour.
+     * Elle met à jour l'interface graphique pour refléter les changements dans le
+     * modèle.
+     * 
+     * @param source La source qui a déclenché la mise à jour du modèle.
+     */
     @Override
     public void modelMisAJour(Object source) {
         updateNbComparison(algorithm.getNb_comparaison());

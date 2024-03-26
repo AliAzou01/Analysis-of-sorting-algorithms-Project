@@ -7,6 +7,10 @@ import java.awt.event.ActionListener;
 
 import model.algorithms.*;
 
+/**
+ * Cette classe représente l'interface graphique de la page de démarrage de l'application.
+ * Elle permet à l'utilisateur de choisir un algorithme de tri ainsi que d'autres paramètres pour visualiser son exécution.
+ */
 public class StartPageGUI extends JFrame implements ActionListener {
     private static final int BUTTON_WIDTH = 150;
     private static final int BUTTON_HEIGHT = 50;
@@ -28,10 +32,17 @@ public class StartPageGUI extends JFrame implements ActionListener {
     private JTextField sizeTextField, disorderPercentageTextField;
     private JComboBox<String> generatorComboBox;
 
+    /**
+     * Constructeur de la classe StartPageGUI.
+     * Initialise et affiche l'interface graphique.
+     */
     public StartPageGUI() {
         createAndShowGUI();
     }
 
+   /**
+     * Méthode pour créer et afficher l'interface graphique.
+     */
     private void createAndShowGUI() {
         setSize(1000, 600);
         setTitle("Algorithms");
@@ -109,6 +120,13 @@ public class StartPageGUI extends JFrame implements ActionListener {
         setVisible(true);
     }
 
+    /**
+     * Méthode pour créer un bouton avec un texte donné et une police spécifiée.
+     * 
+     * @param text Le texte du bouton.
+     * @param font La police du bouton.
+     * @return Le bouton créé.
+     */
     private JButton createButton(String text, Font font) {
         JButton button = new JButton(text);
         button.setPreferredSize(new Dimension(BUTTON_WIDTH, BUTTON_HEIGHT));
@@ -118,6 +136,12 @@ public class StartPageGUI extends JFrame implements ActionListener {
         return button;
     }
 
+    /**
+     * Méthode appelée lorsqu'un bouton est cliqué.
+     * Elle gère les actions en fonction du bouton cliqué.
+     * 
+     * @param e L'événement ActionEvent déclenché par le clic sur un bouton.
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         Algorithm algorithm = null;
@@ -175,7 +199,12 @@ public class StartPageGUI extends JFrame implements ActionListener {
             JOptionPane.showMessageDialog(this, "Please enter valid integer values for size and percentage.", "Input Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
+    
+   /**
+     * Méthode principale démarrant l'application Swing.
+     * 
+     * @param args Les arguments de la ligne de commande (non utilisés).
+     */
     public static void main(String[] args) {
         SwingUtilities.invokeLater(StartPageGUI::new);
     }

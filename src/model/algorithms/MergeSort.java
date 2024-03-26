@@ -33,7 +33,7 @@ public class MergeSort extends Algorithm {
         mergeSort(start, end);
         long endT = System.nanoTime();
 
-        super.setExec_time((endT - beginT) / 1e9);
+        super.setExec_time((endT - beginT) / (long)1e9);
         return this.tab;
     }
 

@@ -126,7 +126,7 @@
     </target>
 
     <!-- Run target of experimentations-->
-    <target name="run_experimentations" depends="run_bash, run_convertion_file">
+    <target name="run_experimentations" depends="">
         <exec executable="python3" failonerror="true">
             <arg line="${experimentations.home}/Graphe.py ${experimentations.home}"/>
             

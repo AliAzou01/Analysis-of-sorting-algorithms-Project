@@ -1,7 +1,5 @@
 package model.generators;
 
-import java.util.Arrays;
-
 public class RepeatedGenerator extends Generator implements ArrayGenerator {
 
     public RepeatedGenerator(int size) {
