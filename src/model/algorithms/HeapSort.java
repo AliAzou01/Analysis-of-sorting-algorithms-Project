@@ -1,5 +1,8 @@
 package model.algorithms;
 
+/**
+ * Classe implémente l'algorithme de tri Heap Sort.
+ */
 public class HeapSort extends Algorithm {
 
     public HeapSort() {
@@ -14,6 +17,12 @@ public class HeapSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
+    /**
+     * Trie le tableau donné en utilisant l'algorithme de tri Heap Sort.
+     * 
+     * @param tab Le tableau à trier.
+     * @return Le tableau trié.
+     */
     //la methode de tri heap
     @Override
     public int[] sort(int tab[]) {
@@ -51,7 +60,14 @@ public class HeapSort extends Algorithm {
         super.setExec_time((end - begin) / (long)1e9);
         return res;
     }
-
+    
+    /**
+     * Maintient la propriété du tas pour un sous-arbre enraciné à l'index 'i'.
+     * 
+     * @param arr Le tableau à trier.
+     * @param N La taille du tas.
+     * @param i L'index du nœud actuel.
+     */
     void heap(int arr[], int N, int i) {
         int largest = i;
         int l = 2 * i + 1;

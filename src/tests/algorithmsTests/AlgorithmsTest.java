@@ -39,7 +39,7 @@ public class AlgorithmsTest {
         algorithmsSet.add(shellSort);
 
         for (Algorithm algorithm : algorithmsSet) {
-            System.out.println("Test "+ algorithm.getName()+" lunched");
+            System.out.println("Test "+ algorithm.getName()+" launched");
             testSort(algorithm);
             System.out.println("Test "+ algorithm.getName()+" Passed\n\n");
         }
@@ -49,18 +49,18 @@ public class AlgorithmsTest {
    
     public void testSort(Algorithm algorithm) {
         try{
-            System.out.println("  Test sorting an empty array lunched");
+            System.out.println("  Test sorting an empty array launched");
             int[] emptyArray = new int[0];
             algorithm.sort(emptyArray);
             assertTrue(emptyArray.length==0 && algorithm.sort(emptyArray).length==0);
             System.out.println("  Test sorting an empty array Passed \n");
 
-            System.out.println("  Test sorting a small sorted array lunched");
+            System.out.println("  Test sorting a small sorted array launched");
             int[] smallSortedArray = {1, 2, 3};
             assertTrue(verifyOrder(smallSortedArray,algorithm.sort(smallSortedArray)));
             System.out.println("  Test sorting a small sorted array passed\n");
 
-            System.out.println("  Test sorting a large sorted array lunched");
+            System.out.println("  Test sorting a large sorted array launched");
             int[] largeSortedArray = new int[1000];
             for (int i = 0; i < largeSortedArray.length; i++) {
                 largeSortedArray[i] = i;
@@ -68,12 +68,12 @@ public class AlgorithmsTest {
             assertTrue(verifyOrder(largeSortedArray,algorithm.sort(largeSortedArray)));
             System.out.println("  Test sorting a large sorted array passed\n");
 
-            System.out.println("  Test sorting a small array with duplicate values lunched");
+            System.out.println("  Test sorting a small array with duplicate values launched");
             int[] smallArrayWithDuplicates = {2, 3, 1, 2};
             assertTrue(verifyOrder(smallArrayWithDuplicates,algorithm.sort(smallArrayWithDuplicates)));
             System.out.println("  Test sorting a small array with duplicate values passed\n");
 
-            System.out.println("  Test sorting a large array with duplicate values lunched");
+            System.out.println("  Test sorting a large array with duplicate values launched");
             int[] largeArrayWithDuplicates = new int[1300];
             for (int i = 0; i < largeArrayWithDuplicates.length; i++) {
                 largeArrayWithDuplicates[i] = i % 53;
@@ -86,7 +86,7 @@ public class AlgorithmsTest {
             assertTrue(verifyOrder(smallUnsortedArray,algorithm.sort(smallUnsortedArray)));
             System.out.println("  Test sorting a small unsorted array Passed\n");
 
-            System.out.println("  Test sorting a large unsorted array lunched");
+            System.out.println("  Test sorting a large unsorted array launched");
             int[] largeUnsortedArray = new int[1400];
             for (int i = 0; i < largeUnsortedArray.length; i++) {
                 largeUnsortedArray[i] = largeUnsortedArray.length - i;
@@ -94,13 +94,13 @@ public class AlgorithmsTest {
             assertTrue(verifyOrder(largeUnsortedArray,algorithm.sort(largeUnsortedArray)));
             System.out.println("  Test sorting a large unsorted array passed\n");
             
-            System.out.println("  Test sorting a small array with same values lunched");
+            System.out.println("  Test sorting a small array with same values launched");
             int[] smallArraySameValues = {1, 1, 1, 1, 1};
             assertTrue(verifyOrder(smallArraySameValues,algorithm.sort(smallArraySameValues)));
             System.out.println("  Test sorting a small array with same values passed \n" + //
                                 "");
 
-            System.out.println("  Test sorting a large array with same values lunched");
+            System.out.println("  Test sorting a large array with same values launched");
             int[] largeArraySameValues = new int[1234];
             for (int i = 0; i < largeArraySameValues.length; i++) {
                 largeArraySameValues[i] = 13; 

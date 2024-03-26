@@ -1,5 +1,8 @@
 package model.algorithms;
 
+/**
+ * Classe implémente l'algorithme de tri Merge Sort.
+ */
 public class MergeSort extends Algorithm {
 
     protected int[] tab;
@@ -20,7 +23,12 @@ public class MergeSort extends Algorithm {
         return super.getExec_time();
     }
 
-    //methode de tri fusion
+    /**
+     * Trie le tableau donné en utilisant l'algorithme de tri Merge Sort.
+     * 
+     * @param tab Le tableau à trier.
+     * @return Le tableau trié.
+     */
     public int[] sort(int[] tab) {
         this.tab = new int[tab.length];
         for (int i = 0; i < tab.length; i++) {
@@ -37,6 +45,12 @@ public class MergeSort extends Algorithm {
         return this.tab;
     }
 
+    /**
+     * Trie une partie spécifique du tableau en utilisant l'algorithme de tri Merge Sort.
+     * 
+     * @param start L'indice de début de la partie à trier.
+     * @param end L'indice de fin de la partie à trier.
+     */
     public void mergeSort(int start, int end) {
         if ((end - start) > 0) {
             //diviser le tab en 2
@@ -45,8 +59,15 @@ public class MergeSort extends Algorithm {
             merge(start, start + (end - start) / 2, start + (end - start) / 2 + 1, end);
         }
     }
-
-    //pr fusioner 2 parties du tab
+    
+    /**
+     * Fusionne deux parties du tableau trié.
+     * 
+     * @param start1 L'indice de début de la première partie.
+     * @param end1 L'indice de fin de la première partie.
+     * @param start2 L'indice de début de la deuxième partie.
+     * @param end2 L'indice de fin de la deuxième partie.
+     */
     public void merge(int start1, int end1, int start2, int end2) {
         int[] tab1 = new int[end1 - start1 + 1];
         int[] tab2 = new int[end2 - start2 + 1];

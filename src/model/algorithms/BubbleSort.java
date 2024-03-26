@@ -1,5 +1,8 @@
 package model.algorithms;
 
+/**
+ * Classe implémente l'algorithme de tri à bulles.
+ */
 public class BubbleSort extends Algorithm {
 
     public BubbleSort() {
@@ -14,7 +17,12 @@ public class BubbleSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
-    // methode de tri à bulles:
+    /**
+     * Trie le tableau donné en utilisant l'algorithme de tri à bulles.
+     * 
+     * @param tab Le tableau à trier.
+     * @return Le tableau trié.
+     */
     @Override
     public int[] sort(int tab[]) {
         super.setNb_comparaison(0);
@@ -27,7 +35,7 @@ public class BubbleSort extends Algorithm {
             res[i] = tab[i];
         }
         super.setTab(res);
-        
+
         int i, j, tmp;
         boolean swapped;
         for (i = 0; i < size - 1; i++) {
@@ -40,7 +48,7 @@ public class BubbleSort extends Algorithm {
                     res[j + 1] = tmp;
                     swapped = true;
                     super.setIndex1(j);
-                    super.setIndex2(j+1);
+                    super.setIndex2(j + 1);
                     super.setTab(res);
                 }
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
@@ -51,7 +59,7 @@ public class BubbleSort extends Algorithm {
 
         }
         long end = System.nanoTime();
-        super.setExec_time((end - begin) / (long)1e9);
+        super.setExec_time((end - begin) / (long) 1e9);
         return res;
     }
 

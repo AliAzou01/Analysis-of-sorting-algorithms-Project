@@ -1,5 +1,8 @@
 package model.algorithms;
 
+/**
+ * Classe implémente l'algorithme de tri Comb Sort.
+ */
 public class CombSort extends Algorithm {
 
     public CombSort() {
@@ -18,18 +21,24 @@ public class CombSort extends Algorithm {
         return super.getExec_time();
     }
 
+    /**
+     * Trie le tableau donné en utilisant l'algorithme de tri Comb Sort.
+     * 
+     * @param tab Le tableau à trier.
+     * @return Le tableau trié.
+     */
     @Override
     public int[] sort(int[] tab) {
         super.setTab(tab);
         int n = tab.length;
-        int gap = n; //espacement(gap)
+        int gap = n; // espacement(gap)
         boolean swapped = true;
         long begin = System.nanoTime();
 
         while (gap != 1 || swapped) {
-            gap = getNextGap(gap); //calculer le prochain gap
+            gap = getNextGap(gap); // calculer le prochain gap
             swapped = false;
-            //parcourir avec le gap actuel
+            // parcourir avec le gap actuel
             for (int i = 0; i < n - gap; i++) {
                 if (tab[i] > tab[i + gap]) {
                     int temp = tab[i];
@@ -47,14 +56,20 @@ public class CombSort extends Algorithm {
         }
 
         long end = System.nanoTime();
-        super.setExec_time((end - begin) /(long) 1e9);
+        super.setExec_time((end - begin) / (long) 1e9);
         return tab;
     }
 
-    //pr calculer le prochain gap
+    /**
+     * Calcule le prochain espacement (gap) pour l'algorithme Comb Sort.
+     * 
+     * @param gap L'espacement actuel.
+     * @return Le prochain espacement.
+     */
     private int getNextGap(int gap) {
-        gap = (gap * 10) / 13; 
-        // le choix de diviser par 13 est le resultat d'experimentation visant à trouver une valeur qui fonctionnz bien dans le tri des donnees 
+        gap = (gap * 10) / 13;
+        // le choix de diviser par 13 est le resultat d'experimentation visant à trouver
+        // une valeur qui fonctionnz bien dans le tri des donnees
         if (gap < 1)
             return 1;
         return gap;

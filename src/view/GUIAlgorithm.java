@@ -12,9 +12,6 @@ import java.awt.event.*;
 /**
  * Cette classe représente l'interface graphique pour visualiser l'exécution
  * d'un algorithme de tri.
- * Elle permet à l'utilisateur de choisir un algorithme, de spécifier les
- * détails de la génération du tableau à trier,
- * et d'afficher les étapes de tri ainsi que les statistiques d'exécution.
  */
 public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurModele {
     private BarChart algorithmPanel;

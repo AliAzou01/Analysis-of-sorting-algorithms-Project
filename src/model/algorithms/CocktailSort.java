@@ -1,5 +1,8 @@
 package model.algorithms;
 
+/**
+ * Classe implémente l'algorithme de tri Cocktail (ou shaker sort).
+ */
 public class CocktailSort extends Algorithm {
 
     public CocktailSort() {
@@ -14,7 +17,12 @@ public class CocktailSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
-    // méthode de tri Cocktail :
+    /**
+     * Trie le tableau donné en utilisant l'algorithme de tri Cocktail.
+     * 
+     * @param tab Le tableau à trier.
+     * @return Le tableau trié.
+     */
     @Override
     public int[] sort(int tab[]) {
 
@@ -27,12 +35,12 @@ public class CocktailSort extends Algorithm {
             res[i] = tab[i];
         }
         super.setTab(res);
-        
+
         int i, j, tmp;
         boolean swapped;
         for (i = 0; i < size - 1; i++) {
             swapped = false;
-            //vers la droite eme principe que tri  a bulle
+            // vers la droite eme principe que tri a bulle
             for (j = 0; j < size - i - 1; j++) {
                 if (res[j] > res[j + 1]) {
 
@@ -41,7 +49,7 @@ public class CocktailSort extends Algorithm {
                     res[j + 1] = tmp;
                     swapped = true;
                     super.setIndex1(j);
-                    super.setIndex2(j+1);
+                    super.setIndex2(j + 1);
                     super.setTab(res);
                 }
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
@@ -51,7 +59,7 @@ public class CocktailSort extends Algorithm {
                 break;
 
             swapped = false;
-            //vers la gauche 
+            // vers la gauche
             for (j = size - i - 2; j >= 0; j--) {
                 if (res[j] > res[j + 1]) {
 
@@ -60,7 +68,7 @@ public class CocktailSort extends Algorithm {
                     res[j + 1] = tmp;
                     swapped = true;
                     super.setIndex1(j);
-                    super.setIndex2(j+1);
+                    super.setIndex2(j + 1);
                     super.setTab(res);
                 }
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
@@ -70,7 +78,7 @@ public class CocktailSort extends Algorithm {
                 break;
         }
         long end = System.nanoTime();
-        super.setExec_time((end - begin) /(long) 1e9);
+        super.setExec_time((end - begin) / (long) 1e9);
         return res;
     }
 }

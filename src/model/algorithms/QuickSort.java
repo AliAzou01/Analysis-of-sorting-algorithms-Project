@@ -1,6 +1,10 @@
 package model.algorithms;
+
 import java.util.Random;
 
+/**
+ * Classe implémente l'algorithme de tri Quick Sort.
+ */
 public class QuickSort extends Algorithm {
     private Random rand;
 
@@ -9,7 +13,12 @@ public class QuickSort extends Algorithm {
         rand = new Random();
     }
 
-    //methode de tri quick
+    /**
+     * Trie le tableau donné en utilisant l'algorithme de tri Quick Sort.
+     * 
+     * @param tab Le tableau à trier.
+     * @return Le tableau trié.
+     */
     public int[] sort(int[] tab) {
         int n = tab.length;
         int[] res = new int[tab.length];
@@ -23,14 +32,22 @@ public class QuickSort extends Algorithm {
         quickSort(res, 0, n - 1);
         long end = System.nanoTime();
 
-        super.setExec_time((end - begin) / (long)1e9);
+        super.setExec_time((end - begin) / (long) 1e9);
 
         return res;
     }
 
+    /**
+     * Trie une partie spécifique du tableau en utilisant l'algorithme de tri Quick
+     * Sort récursif.
+     * 
+     * @param arr  Le tableau à trier.
+     * @param low  L'indice de début de la partie à trier.
+     * @param high L'indice de fin de la partie à trier.
+     */
     private void quickSort(int[] arr, int low, int high) {
         if (low < high) {
-            // selctionner  un  pivot aléatoire
+            // selctionner un pivot aléatoire
             int randomIndex = rand.nextInt(high - low + 1) + low;
             swap(arr, randomIndex, high);
 
@@ -41,6 +58,14 @@ public class QuickSort extends Algorithm {
         }
     }
 
+    /**
+     * Partionne le tableau en utilisant le dernier élément comme pivot.
+     * 
+     * @param arr  Le tableau à partitionner.
+     * @param low  L'indice de début de la partition.
+     * @param high L'indice de fin de la partition.
+     * @return L'indice de pivot.
+     */
     private int partition(int[] arr, int low, int high) {
         int pivot = arr[high];
         int i = low - 1;
@@ -53,7 +78,7 @@ public class QuickSort extends Algorithm {
             super.setNb_comparaison(super.getNb_comparaison() + 1);
         }
 
-        swap(arr, i + 1, high); //placer le pivot à sa position correcte dans le tab
+        swap(arr, i + 1, high); // placer le pivot à sa position correcte dans le tab
 
         super.setIndex1(i + 1);
         super.setIndex2(high);
@@ -62,6 +87,13 @@ public class QuickSort extends Algorithm {
         return i + 1;
     }
 
+    /**
+     * Échange les éléments d'indice i et j dans le tableau.
+     * 
+     * @param arr Le tableau dans lequel effectuer l'échange.
+     * @param i   Indice du premier élément à échanger.
+     * @param j   Indice du deuxième élément à échanger.
+     */
     private void swap(int[] arr, int i, int j) {
         int temp = arr[i];
         arr[i] = arr[j];
