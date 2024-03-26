@@ -9,7 +9,7 @@ public class SelectionSort extends Algorithm {
         return super.getName();
     }
 
-    public int getNb_comparaison() {
+    public long getNb_comparaison() {
         return super.getNb_comparaison();
     }
 
@@ -26,6 +26,7 @@ public class SelectionSort extends Algorithm {
      */
     @Override
     public int[] sort(int tab[]) {
+        super.setNb_comparaison(0);
         long begin = System.nanoTime();
         int[] res = new int[tab.length];
         for (int i = 0; i < res.length; i++) {
@@ -55,7 +56,7 @@ public class SelectionSort extends Algorithm {
         return res;
     }
 
-    public double getExec_time() {
+    public long getExec_time() {
         return super.getExec_time();
     }
 

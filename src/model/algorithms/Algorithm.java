@@ -15,7 +15,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
     /**
      * Nombre de comparaisons effectuées
      */
-    private int nb_comparaison;
+    private long nb_comparaison;
 
     /**
      * Temps d'exécution de l'algorithme
@@ -59,7 +59,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
      * 
      * @returns Le nombre de comparaisons effectuées.
      */
-    public int getNb_comparaison() {
+    public long getNb_comparaison() {
         return nb_comparaison;
     }
 
@@ -68,7 +68,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
      * 
      * @param nb_comparaison Le nombre de comparaisons effectuées.
      */
-    public void setNb_comparaison(int nb_comparaison) {
+    public void setNb_comparaison(long nb_comparaison) {
         this.nb_comparaison = nb_comparaison;
     }
 
@@ -77,7 +77,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
      * 
      * @returns Le temps d'exécution de l'algorithme.
      */
-    public double getExec_time() {
+    public long getExec_time() {
         return exec_time;
     }
 

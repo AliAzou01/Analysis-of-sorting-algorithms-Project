@@ -12,6 +12,13 @@ public class RandomGenerator extends Generator implements ArrayGenerator {
 
     public RandomGenerator(int size, double disorderPercentage) {
         super(size);
+         if (size <= 0) {
+            throw new IllegalArgumentException("La taille doit être supérieure à zéro.");
+        }
+        
+        if (disorderPercentage < 0 || disorderPercentage > 100) {
+            throw new IllegalArgumentException("Le pourcentage de désordre doit être compris entre 0 et 100.");
+        }
         this.disorderPercentage = disorderPercentage;
         this.realPercentage = 0;
         this.nb_differences = 0;

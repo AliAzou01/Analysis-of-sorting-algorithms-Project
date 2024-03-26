@@ -15,11 +15,11 @@ public class RadixSort extends Algorithm {
         return super.getName();
     }
 
-    public int getNb_comparaison() {
+    public long getNb_comparaison() {
         return super.getNb_comparaison();
     }
 
-    public double getExec_time() {
+    public long getExec_time() {
         return super.getExec_time();
     }
 
@@ -31,6 +31,7 @@ public class RadixSort extends Algorithm {
      */
     @Override
     public int[] sort(int tab[]) {
+        super.setNb_comparaison(0);
         long begin = System.nanoTime();
 
         int size = tab.length;

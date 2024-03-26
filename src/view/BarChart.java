@@ -22,9 +22,9 @@ public class BarChart extends JPanel {
      * L'indice de la deuxième barre à mettre en surbrillance.
      */
     private int index2;
-    private static final Color BLUE_COLOR = Color.BLUE;
+    private static final Color GRAY_COLOR = Color.LIGHT_GRAY;
     private static final Color RED_COLOR = Color.RED;
-    private static final Color GREEN_COLOR = Color.GREEN;
+    private static final Color BLUE_COLOR = Color.BLUE;
 
     /**
      * Constructeur de la classe BarChart.
@@ -47,8 +47,8 @@ public class BarChart extends JPanel {
         super.paintComponent(g);
         Graphics2D g2d = (Graphics2D) g;
 
-        double width = 1250; // Récupérer la largeur du JPanel
-        int height = 600; // Récupérer la hauteur du JPanel
+    double width = super.getWidth(); // Récupérer la largeur du JPanel
+        int height = super.getHeight(); // Récupérer la hauteur du JPanel
 
         double barWidth = width / tableau.length;
 
@@ -66,9 +66,9 @@ public class BarChart extends JPanel {
             if (i == index1) {
                 g2d.setColor(RED_COLOR); // Mettre la première barre en surbrillance en rouge
             } else if (i == index2) {
-                g2d.setColor(GREEN_COLOR); // Mettre la deuxième barre en surbrillance en vert
+                g2d.setColor(BLUE_COLOR); // Mettre la deuxième barre en surbrillance en vert
             } else {
-                g2d.setColor(BLUE_COLOR); // Barre par défaut en bleu
+                g2d.setColor(GRAY_COLOR); // Barre par défaut en bleu
             }
             int barHeight = (int) (tableau[i] * scaleFactor); // Calcul de la hauteur de la barre
             double x = i * barWidth; // Coordonnée X de la barre

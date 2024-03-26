@@ -18,7 +18,7 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
     private JPanel bottomPanel, detailPanel;
     private JButton restart, start;
     private JLabel nbComparisonLabel, execTimeLabel;
-    private int nbComparison;
+    private long nbComparison;
     private double execTime;
     private String genType;
     private Algorithm algorithm;
@@ -123,7 +123,7 @@ public class GUIAlgorithm extends JFrame implements ActionListener, EcouteurMode
     }
 
     // Met à jour le nombre de comparaisons affiché
-    public void updateNbComparison(int newValue) {
+    public void updateNbComparison(long newValue) {
         this.nbComparison = newValue;
         nbComparisonLabel.setText(String.valueOf(this.nbComparison));
     }

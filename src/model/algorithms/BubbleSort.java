@@ -13,7 +13,7 @@ public class BubbleSort extends Algorithm {
         return super.getName();
     }
 
-    public int getNb_comparison() {
+    public long getNb_comparison() {
         return super.getNb_comparaison();
     }
 

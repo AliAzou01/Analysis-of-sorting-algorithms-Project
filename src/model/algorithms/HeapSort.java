@@ -13,7 +13,7 @@ public class HeapSort extends Algorithm {
         return super.getName();
     }
 
-    public int getNb_comparison() {
+    public long getNb_comparison() {
         return super.getNb_comparaison();
     }
 
@@ -26,6 +26,7 @@ public class HeapSort extends Algorithm {
     //la methode de tri heap
     @Override
     public int[] sort(int tab[]) {
+        super.setNb_comparaison(0);
         long begin = System.nanoTime();
         int size = tab.length;
         

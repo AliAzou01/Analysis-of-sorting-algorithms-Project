@@ -13,11 +13,11 @@ public class InsertionSort extends Algorithm {
         return super.getName();
     }
 
-    public int getNb_comparaison() {
+    public long getNb_comparaison() {
         return super.getNb_comparaison();
     }
 
-    public double getExec_time() {
+    public long getExec_time() {
         return super.getExec_time();
     }
 
@@ -28,7 +28,7 @@ public class InsertionSort extends Algorithm {
      * @return Le tableau trié.
      */
     public int[] sort(int[] tab) {
-
+        super.setNb_comparaison(0);
         int n = tab.length;
         int[] res = new int[tab.length];
 

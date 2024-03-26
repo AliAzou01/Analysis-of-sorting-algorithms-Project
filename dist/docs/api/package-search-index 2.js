@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"model"},{"l":"model.algorithms"},{"l":"model.generators"},{"l":"tests.algorithmsTests"},{"l":"utils"},{"l":"view"}];updateSearchResults();
