@@ -16,9 +16,9 @@ public class ShellSort extends Algorithm {
     }
 
     
+    //methode de shellsort
     @Override
     public int[] sort(int tab[]) {
-        super.setNb_comparaison(0);
       
         long begin = System.nanoTime();
         int size = tab.length;
@@ -36,7 +36,6 @@ public class ShellSort extends Algorithm {
         while (h < size / 3) {
             h = 3 * h + 1;
         }
-        //System.out.println(h);
         
         while (h >= 1) {
             //parcourir le tableau avec l'intervalle actuel

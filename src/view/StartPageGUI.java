@@ -17,10 +17,13 @@ public class StartPageGUI extends JFrame implements ActionListener {
     private static final String SHELL_SORT = "ShellSort";
     private static final String QUICK_SORT = "QuickSort";
     private static final String HEAP_SORT="HeapSort";
-
+    private static final String COCKTAIL_SORT="CocktailSort";
+    private static final String COUNT_SORT="CountSort";
+    private static final String COMB_SORT="CombSort";
+    private static final String RADIX_SORT="RadixSort";
     private static final String[] GENERATOR_TYPES = {"Random generator", "MissPlacedValue generator", "Reversed generator", "Repeated generator"};
 
-    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton, shellSortButton, quickSortButton,heapSortButton;
+    private JButton mergeSortButton, insertionSortButton, bubbleSortButton, selectionSortButton, shellSortButton, quickSortButton,heapSortButton,cocktailSortButton,countSortButton,combSortButton,radixSortButton;
     private JLabel label, generatorLabel;
     private JTextField sizeTextField, disorderPercentageTextField;
     private JComboBox<String> generatorComboBox;
@@ -30,7 +33,7 @@ public class StartPageGUI extends JFrame implements ActionListener {
     }
 
     private void createAndShowGUI() {
-        setSize(1000, 500);
+        setSize(1000, 600);
         setTitle("Algorithms");
         setLocationRelativeTo(this);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -50,6 +53,10 @@ public class StartPageGUI extends JFrame implements ActionListener {
         shellSortButton = createButton(SHELL_SORT, font);
         quickSortButton = createButton(QUICK_SORT, font);
         heapSortButton=createButton(HEAP_SORT, font);
+        cocktailSortButton=createButton(COCKTAIL_SORT, font);
+        countSortButton=createButton(COUNT_SORT, font);
+        combSortButton=createButton(COMB_SORT, font);
+        radixSortButton=createButton(RADIX_SORT, font);
 
         generatorLabel = new JLabel("Select generator type:");
         generatorComboBox = new JComboBox<>(GENERATOR_TYPES);
@@ -70,6 +77,10 @@ public class StartPageGUI extends JFrame implements ActionListener {
         buttonPanel.add(shellSortButton);
         buttonPanel.add(quickSortButton);
         buttonPanel.add(heapSortButton);
+        buttonPanel.add(cocktailSortButton);
+        buttonPanel.add(countSortButton);
+        buttonPanel.add(combSortButton);
+        buttonPanel.add(radixSortButton);
 
         JPanel generatorPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         generatorPanel.add(generatorLabel);
@@ -134,6 +145,18 @@ public class StartPageGUI extends JFrame implements ActionListener {
                 break;
             case HEAP_SORT:
                 algorithm=new HeapSort();
+                break;
+            case COCKTAIL_SORT:
+                algorithm=new CocktailSort();
+                break;
+            case COUNT_SORT:
+                algorithm=new CountSort();
+                break;
+            case COMB_SORT:
+                algorithm=new CombSort();
+                break;
+            case RADIX_SORT:
+                algorithm=new RadixSort();
                 break;
             default:
                 throw new IllegalStateException("Unexpected value: " + e.getActionCommand());

@@ -14,7 +14,7 @@ public class HeapSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
-    //la methode de tri
+    //la methode de tri heap
     @Override
     public int[] sort(int tab[]) {
         long begin = System.nanoTime();
@@ -35,7 +35,7 @@ public class HeapSort extends Algorithm {
 
         //extraction des éléments du tas un par un
         for (int i = size - 1; i > 0; i--) {
-            // Échange la racine avec le dernier
+            // echange la racine avec le dernier
             int temp = res[0];
             res[0] = res[i];
             res[i] = temp;
@@ -69,6 +69,8 @@ public class HeapSort extends Algorithm {
                 largest = r;
         }
 
+        //si le noeud parent nest pas le plus grand, 
+        //on echange avec le plus grand enfant
         if (largest != i) {
             int swap = arr[i];
             arr[i] = arr[largest];

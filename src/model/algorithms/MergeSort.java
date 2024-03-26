@@ -20,8 +20,8 @@ public class MergeSort extends Algorithm {
         return super.getExec_time();
     }
 
+    //methode de tri fusion
     public int[] sort(int[] tab) {
-        super.setNb_comparaison(0);
         this.tab = new int[tab.length];
         for (int i = 0; i < tab.length; i++) {
             this.tab[i] = tab[i];
@@ -39,13 +39,14 @@ public class MergeSort extends Algorithm {
 
     public void mergeSort(int start, int end) {
         if ((end - start) > 0) {
-
+            //diviser le tab en 2
             mergeSort(start, start + (end - start) / 2);
             mergeSort(start + (end - start) / 2 + 1, end);
             merge(start, start + (end - start) / 2, start + (end - start) / 2 + 1, end);
         }
     }
 
+    //pr fusioner 2 parties du tab
     public void merge(int start1, int end1, int start2, int end2) {
         int[] tab1 = new int[end1 - start1 + 1];
         int[] tab2 = new int[end2 - start2 + 1];

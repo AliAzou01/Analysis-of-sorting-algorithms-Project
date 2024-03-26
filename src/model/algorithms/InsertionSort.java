@@ -18,8 +18,9 @@ public class InsertionSort extends Algorithm {
         return super.getExec_time();
     }
 
+    //methode de tri insertion
     public int[] sort(int[] tab) {
-        super.setNb_comparaison(0);
+
         int n = tab.length;
         int[] res = new int[tab.length];
 
@@ -29,10 +30,12 @@ public class InsertionSort extends Algorithm {
         super.setTab(res);
         
         long begin = System.nanoTime();
+
         for (int j = 1; j < n; j++) {
             int key = res[j];
             int i = j - 1;
 
+            //deplacer les elem du tab qui songt plus grand que la cle
             while (i >= 0 && res[i] > key) {
                 res[i + 1] = res[i];
                 i--;
