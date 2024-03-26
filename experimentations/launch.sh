@@ -1,3 +1,4 @@
+#lanch.sh
 #!/bin/bash
 
 build="$3"
@@ -13,9 +14,9 @@ if [ $# -eq 3 ]; then
         echo -e "Algorithme\tTaille\tDesordrePourcentage\tTempsPris\tNbInstructions" > "$stats_file"
     fi
     
-    java -cp $build model.Main $tailleTableau $pourcentageDesordre >> "$stats_file"
+    java -cp $build model.Main $tailleTableau $pourcentageDesordre 
 
-    echo "Execution ended. Results available at stats.txt."
+   
 else
     echo "Error!. The expected number of arguments is not valid."
 fi
