@@ -1,0 +1,664 @@
+\documentclass{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{lipsum}
+\usepackage{geometry}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{soul}
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Définition des marges
+\geometry{
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{}{0pt}{\Huge}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \includegraphics[width=0.5\textwidth]{logo.png}\par\vspace{1cm}
+ 
+    \vspace{1.2cm}
+    {\huge\bfseries Analyse des algorithmes de Tri\par}
+    \vfill
+     {\Large\textbf{Membres de l'équipe :}\par}
+    \vspace{0.5cm} % Espace vertical ajusté
+    \begin{itemize}
+        \centering
+        \large
+        \item [Fennouch Syphax]
+        \item [Oulmahdi Riad]
+        \item [Kheyar Aya]
+        \item [Azou Ali]
+    \end{itemize}
+    \vspace{1cm} 
+    BRUNO ZANUTTINI
+    \vfill
+    \vfill
+
+    {\large \today\par}
+\end{titlepage}
+
+\tableofcontents
+
+\chapter{Introduction}
+\section{Description générale du projet}
+    \vspace{0.2cm}
+
+Le projet consiste à explorer et à comparer différents algorithmes de tri. Ces algorithmes sont des procédures informatiques permettant d'organiser des données de manière ordonnée selon certains critères. Notre objectif est d'implémenter une variété d'algorithmes de tri et de les évaluer en fonction de leur efficacité dans différents scénarios.\\
+
+Nous allons également créer un générateur de données pour produire des ensembles de données variés, qui serviront à tester les performances des algorithmes de tri. En étudiant les performances de ces algorithmes sur des ensembles de données désordonnés, nous chercherons à comprendre comment ils se comportent dans des situations réelles et à identifier les cas où certains algorithmes sont plus efficaces que d'autres.\\
+
+En résumé, ce projet nous permettra de développer notre compréhension des algorithmes de tri et de leurs performances dans des conditions diverses, ce qui pourrait avoir des implications pratiques dans le traitement efficace de grandes quantités de données.
+
+\section{Présentation du plan du rapport}
+
+    \vspace{0.2cm}
+
+Dans ce rapport, nous allons aborder les points suivants :
+
+\begin{enumerate}
+
+    \item \textbf{Description générale du projet} :\\ \hspace*{1em}  Nous avons déjà introduit l'objectif et le contexte du projet dans la section "Description générale du projet". Dans cette partie, nous allons détailler les différentes étapes de notre travail.\\
+    
+    \item \textbf{Objectifs du projet} : \\ \hspace*{1em}  Nous allons décrire en détail les objectifs que nous visons à atteindre avec ce projet, y compris la problématique à résoudre, les points-clés et les grandes étapes du projet, ainsi qu'un petit aperçu des travaux existants sur le même sujet.\\
+    
+    \item \textbf{Fonctionnalités implémentées} : \\ \hspace*{1em} Nous présenterons les fonctionnalités que nous avons implémentées dans notre projet, ainsi que l'organisation du projet pour les atteindre.\\
+    
+    \item \textbf{Éléments techniques} : \\ \hspace*{1em} Nous fournirons des descriptions des algorithmes de tri que nous avons étudiés et implémentés, ainsi que des structures de données utilisées et des données manipulées dans notre projet.\\
+    
+    \item \textbf{Architecture du projet} : \\ \hspace*{1em}  Nous expliquerons l'architecture globale de notre projet, y compris les paquetages non standards utilisés, les diagrammes des modules et des classes.\\
+    
+    \item \textbf{Expérimentations} : \\ \hspace*{1em} Nous présenterons les cas d'utilisation que nous avons envisagés, les résultats quantifiables obtenus lors de nos expérimentations, ainsi qu'une analyse approfondie de ces résultats.\\
+    
+    \item \textbf{Conclusion} : \\ \hspace*{1em} Enfin, nous récapitulerons la problématique du projet, les résultats obtenus, et nous proposerons des pistes d'améliorations pour de futures recherches.\\
+\end{enumerate}
+
+    
+\chapter{Objectifs du projet}
+
+\section{Problématiques du projet}
+\vspace{0.2cm}
+
+Dans ce projet, nous nous attacherons à résoudre les problématiques suivantes :
+
+\begin{enumerate}
+    \item \textbf{Efficacité des algorithmes de tri} :\\ \hspace*{1em} Face à une multitude d'algorithmes de tri disponibles, nous devons déterminer lesquels sont les plus efficaces dans différentes situations. Cela nécessite une évaluation minutieuse de la complexité en terme de temps et de nombre d'instructions de chaque algorithme.\\
+    
+    \item \textbf{Adaptabilité aux données} : \\ \hspace*{1em} Les données à trier varient en taille, pourcentage de désordre et distribution. Nous devons étudier comment les algorithmes de tri se comportent avec des ensembles de données variés.\\
+    
+    \item \textbf{Scalabilité} : \\ \hspace*{1em} Avec la croissance des volumes de données, il est crucial de garantir que les algorithmes de tri peuvent s'adapter à des ensembles de données de plus en plus importants.\\
+    
+    \item \textbf{Optimisation des performances} : \\ \hspace*{1em} En plus de l'efficacité intrinsèque des algorithmes, nous devons explorer les techniques d'optimisation pour améliorer les performances de notre projet.\\
+    
+
+\end{enumerate}
+
+\section{Description des points-clés et des grandes étapes}
+\subsection{Points-clés:}
+Dans cette section, nous décrirons les principaux éléments et les grandes étapes de notre projet de tri d'algorithmes, en mettant en avant les mots-clés suivants :
+\\
+\begin{itemize}
+    \item \textbf{Générateur de tableaux non triés} : \\ \hspace*{1em} Nous avons développé des générateurs pour créer différents types de tableaux, tels que des tableaux aléatoires avec un désordre contrôlé, inversés ou avec des valeurs répétées.\\
+    \item \textbf{Désordre et pourcentage de désordre} :\\ \hspace*{1em} Nous avons introduit le concept de désordre pour quantifier le degré de désorganisation dans les tableaux générés, exprimé en pourcentage.\\
+    \item \textbf{Algorithmes de tri} : \\ \hspace*{1em} Nous avons implémenté plusieurs algorithmes de tri, notamment le tri à bulles, le tri fusion, le tri rapide, le tri par insertion, le tri par sélection, etc.\\
+    \item \textbf{Complexité temporelle } : \\ \hspace*{1em} Nous avons analysé la complexité temporelle et le nombre d'instructions de chaque algorithme de tri pour évaluer leurs performances.\\
+    \item \textbf{Stabilité et méthodes de tri} :\\ \hspace*{1em} Nous avons examiné la stabilité des algorithmes de tri et les différentes méthodes utilisées pour trier efficacement les données.\\
+    \item \textbf{Comparaison et échange} :\\ \hspace*{1em} Les opérations de comparaison et d'échange sont au cœur de nombreux algorithmes de tri, influençant leur efficacité et leur comportement.\\
+    \item \textbf{Partitionnement et techniques de tri} : \\ \hspace*{1em}Nous avons étudié les techniques de partitionnement utilisées dans des algorithmes comme le tri rapide pour diviser et conquérir les problèmes de tri.
+\end{itemize}
+\vspace{15pt}
+\subsection{Grandes étapes:}
+
+    \begin{itemize}
+        \item \textbf{Générateur de tableaux} :\\ \hspace*{1em}
+        Nous avons développé des générateurs pour créer différents types de tableaux, tels que des tableaux aléatoires, inversés ou avec des valeurs répétées. \\
+    \end{itemize}
+
+\begin{itemize}
+        \item \textbf{Algorithmes de tri} :\\ \hspace*{1em}
+         Nous avons étudié et implémenté plusieurs algorithmes de tri classiques, notamment le tri à bulles, le tri par insertion, le tri par sélection, etc.\\
+    \end{itemize}
+
+\begin{itemize}
+        \item \textbf{Interface graphique} :\\ \hspace*{1em}
+        Nous avons conçu une interface graphique permettant à l'utilisateur de choisir un algorithme de tri, de spécifier les détails de la génération du tableau à trier et de visualiser les étapes de tri ainsi que les statistiques d'exécution.\\
+    \end{itemize}
+
+\begin{itemize}
+        \item \textbf{Analyse des performances} :\\ 
+          -Nous avons effectué des expérimentations pour évaluer les performances de différents algorithmes de tri en fonction de la taille du tableau, du degré de désordre initial et d'autres paramètres pertinents. \\
+         -Pour visualiser les performances, nous avons utilisé des graphiques statistiques, notamment des diagrammes en barres pour représenter le temps d'exécution et le nombre de comparaisons en fonction de la taille du tableau.\\
+         -Nous avons également analysé les données expérimentales à l'aide de courbes de performance pour comprendre le comportement des algorithmes dans divers scénarios.\\
+         -La notation des graphiques inclut des axes des x et y clairement étiquetés, des titres des graphiques informatifs et des légendes pour expliquer les différentes séries de données.
+    
+    \end{itemize}
+
+
+\newpage
+\section{Description de travaux existants sur le même sujet }
+
+    \begin{itemize}
+        \vspace{10pt}
+        \item Nous avons consulté diverses ressources en ligne telles que YouTube pour la visualisation des algorithmes de tri, le site web \url{https://www.geeksforgeeks.org/} pour une compréhension approfondie des algorithmes de tri, et même  des images pour illustrer les étapes de quelques algorithmes(count-radix) , et Wikipedia pour étudier les algorithmes et leur complexité.
+        \item L'utilisation de ressources en ligne, telles que des tutoriels vidéo sur YouTube, nous a permis de visualiser le fonctionnement des algorithmes de tri, ce qui facilite la compréhension de leur logique et de leur mise en œuvre.
+        \item Le site web GeeksforGeeks est une ressource précieuse qui propose des explications détaillées, des exemples de code et des analyses de complexité pour une variété d'algorithmes de tri, ce qui nous a aidés à approfondir notre compréhension des différentes techniques de tri.
+        \item Wikipedia nous a fourni des informations complémentaires sur les différents algorithmes de tri, ainsi que sur leur histoire, leur analyse de complexité et leurs applications dans divers domaines.
+        \item Nous avons également utilisé des outils d'assistance tels que ChatGPT pour l'orthographe, la révision du texte et pour obtenir des explications supplémentaires sur certains concepts liés aux algorithmes de tri.
+    \end{itemize}
+
+
+\chapter{Fonctionnalités implémentées}
+\section{{Description des fonctionnalités}}
+
+Dans cette section, nous décrivons les fonctionnalités principales de notre projet de tri et l'organisation du travail réalisé.
+
+
+            \subsection{Algorithmes de tri}\label{sec:algos}  Notre projet propose l'implémentation de plusieurs algorithmes de tri classiques connus et d'autres un peu moins connus tels que le tri Radix, le tri par comptage, le tri de shell etc. Ces algorithmes sont utilisés pour ordonner des ensembles de données de manière efficace et sûre.\\
+
+            \hspace{10pt}
+            \textbf{\hl{Algorithmes implémentés et leur compléxité au pire des cas }}\\
+                
+
+            \begin{itemize}
+                \item      Tri à Bulles (Bubble Sort)  $O(n^2)$
+                \item      Tri Cocktail (Cocktail Sort) (amélioration de Bubble sort)$O(n^2)$
+                \item      Tri à Peigne (Comb Sort)  $O(n^2)$
+                \item      Tri par Comptage (Count Sort) (plus de détails \hyperref[sec:count]{ici})   $O(n+k)$
+                \item      Tri par Tas (Heap Sort)   $O(nlogn)$
+                \item      Tri par Insertion (Insertion Sort)   $O(n^2)$
+                \item      Tri Fusion (Merge Sort)   $O(nlogn)$
+                \item      Tri Rapide (Quick Sort)   $O(n^2)$
+                \item      Tri Radix (Radix Sort) (plus de détails \hyperref[sec:radix]{ici})   $O(n*k)$
+                \item      Tri par Sélection (Selection Sort)   $O(n^2)$
+                \item      Tri de Shell (Shell Sort)  $O(n^2)$
+                \\
+            \end{itemize}
+            
+            \subsection{Génération de données}  Nous avons développé des générateurs de données permettant de créer des ensembles de données pour tester les algorithmes de tri. Les utilisateurs peuvent générer des tableaux aléatoires tout en choisissant le pourcentage de désordre souhaité, des tableaux inversés ou avec des valeurs répétées et d'autres.\\ \\
+             \hspace{10pt}
+             \hspace*{3em}
+            \textbf{\hl{Générateurs implémentés:}}\label{sec:gens}\\
+                
+
+            \begin{itemize}
+    \item \textbf{Random generator (Générateur aléatoire) :} \\             \hspace*{1em}
+    Ce générateur crée un tableau d'entiers de taille spécifiée avec un certain pourcentage de désordre. Il utilise des permutations aléatoires maîtrisées pour introduire le désordre tel que c'est impossible de revenir à la distribution initiale. Le pourcentage de désordre est défini lors de la création du générateur.
+
+    \item \textbf{Misplaced value generator (Générateur de valeur mal placée) :} \\
+    \hspace*{1em}
+    Ce générateur crée un tableau d'entiers de taille spécifiée avec une valeur mal placée. Une valeur est choisie aléatoirement dans le tableau et déplacée à une position aléatoire différente. Cela introduit une anomalie dans le tableau que certains algorithmes arrivent à gérer très facilement contrairement à d'autres .
+
+    \item \textbf{Reversed array generator (Générateur de tableau inversé) :} \\
+    \hspace*{1em}
+    Ce générateur crée un tableau d'entiers de taille spécifiée où les valeurs sont disposées dans l'ordre inverse. Les valeurs vont de la plus grande à la plus petite, créant ainsi un tableau trié en ordre décroissant.
+
+    \item \textbf{Repeated value generator (Générateur de valeurs répétées) :} \\
+    \hspace*{1em}
+    Ce générateur crée un tableau d'entiers de taille spécifiée où les valeurs sont répétées de manière cyclique. Les valeurs vont de 0 à 4, puis se répètent. Par exemple, si la taille est de 10, le tableau contiendra les valeurs [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]. Cela peut être utile pour tester des algorithmes de tri avec des valeurs répétées.
+            \end{itemize}
+            \subsection{Interface Utilisateur (GUI)}  Une interface utilisateur graphique conviviale permet à l'utilisateur de sélectionner un algorithme de tri, de définir les paramètres de génération de données et de visualiser le processus de tri étape par étape ainsi que des détails sur l'exécution tel que le nombre de comparaison effectué par l'algorithme, le temps pris par ce dernier.\\
+            
+            \begin{figure}[H]
+                \centering
+                \includegraphics[width=0.7\linewidth]{GUI/startpage.png}
+                \caption{StartPage}
+            \end{figure}
+
+             \subsection{Visualisation en temps réel}  La GUI affiche graphiquement chaque étape du tri, mettant en évidence les modifications apportées au tableau est la position des indices permutés à chaque itération de l'algorithme, offrant ainsi une visualisation en temps réel du processus de tri.\
+             \begin{figure}[H]
+                \centering
+                \includegraphics[width=0.7\linewidth]{GUI/GUI.png}
+                \caption{Etat d'exécution en temps réel}
+                \label{fig:enter-label}
+            \end{figure}
+            \subsection{Statistiques d'exécution}
+            
+            Pour évaluer les performances des différents algorithmes, nous avons mis en place un système de collecte de statistiques d'exécution. Après chaque exécution d'un algorithme sur un ensemble de données donné, les statistiques suivantes sont enregistrées dans un fichier texte (.txt) :
+
+            \begin{itemize}
+            \item Le nom de l'algorithme.
+            \item La taille des données sur laquelle travaille l'algorithme.
+                \item Le pourcentage de désordre (dans le cas de Random generator).
+                \item Le nombre de comparaisons effectuées par l'algorithme.
+                \item Le temps total d'exécution de l'algorithme en secondes (récupéré en nanosecondes puis convertis en secondes) .
+                \item Le nom du générateur qui a généré la distribution de données.\\
+            \end{itemize}
+
+            Ces fichiers texte peuvent ensuite être traités à l'aide d'un script Python pour les convertir en fichiers CSV (\textit{Comma-Separated Values}), ce qui facilite leur manipulation et leur analyse ultérieure. Par exemple, nous pouvons utiliser les données quantitatives générées par les expérimentations pour dessiner des graphiques comparant les performances des différents algorithmes de tri en termes de temps d'exécution, nombre de comparaisons, etc.
+
+            \subsection{Intégration de build.xml avec Ant}
+
+Nous avons utilisé un fichier \texttt{build.xml} pour automatiser les différentes tâches liées à notre projet, en particulier pour la compilation, la gestion des dépendances, l'exécution des tests, des expérimentations, de l'interface graphique, et des graphes de statistiques.
+
+\\
+\newpage
+\subsection{Tests unitaires}
+
+Dans le cadre de notre projet, nous avons également réalisé des tests unitaires pour évaluer la robustesse et la fiabilité de nos algorithmes de tri ainsi que des générateurs de données. Ces tests unitaires ont été conçus pour vérifier le bon fonctionnement de chaque algorithme dans différentes conditions et pour s'assurer qu'ils produisent les résultats attendus.
+
+Pour les algorithmes de tri, nous avons mis en place des scénarios de test couvrant diverses situations, telles que des ensembles de données triés, inversés, aléatoires et des cas limites. Nous avons vérifié que chaque algorithme produit le résultat correct en triant correctement les données dans tous les cas de test.
+
+De même, pour les générateurs de données, nous avons effectué des tests unitaires pour garantir qu'ils produisent des ensembles de données conformes aux spécifications attendues. Nous avons vérifié la distribution des données générées ainsi que leur taille et leur format.
+
+L'implémentation de ces tests unitaires nous a permis de valider la qualité de notre code et d'identifier rapidement toute anomalie ou tout dysfonctionnement dans nos algorithmes ou nos générateurs de données. Cela renforce la confiance dans la précision et la fiabilité de notre système de tri et de génération de données.
+
+
+
+            
+\newpage
+\section{{Organisation du projet}}
+
+\vspace{10pt}
+\subsection{Répartition des tâches}
+
+Bien que nous n'ayons pas attribué des tâches spécifiques à chaque membre du groupe, nous avons adopté une approche collaboratrice où les membres travaillaient ensemble sur les grandes tâches et se soutenaient mutuellement au besoin. Par exemple, lors de la mise en œuvre des fonctionnalités complexes telles que l'interface utilisateur graphique ou la génération de données, deux membres ou plus travaillaient en étroite collaboration pour partager les charges de travail et résoudre les problèmes rencontrés, tandis que pour les taches les moins compliquées tel que la création des classes des algorithmes de tris été en charge plus ou moins par chaque membre de l'équipe.
+
+\subsection{Utilisation de méthodologies de développement agiles}
+
+ Nous avons adopté des méthodes agiles pour gérer le développement du projet, en effectuant des réunions régulières pour suivre les progrès, discuter des obstacles rencontrés et ajuster notre approche en conséquence. Cela nous a permis de rester flexibles et réactifs aux changements tout au long du processus de développement.
+
+\subsection{Utilisation d'outils de gestion de projet }
+
+ Nous avons utilisé des outils de gestion de projet tels que des tableurs pour les fichiers .csv, des applications de suivi des tâches et des plate formes de collaboration en ligne pour organiser notre travail tel que \href{https://www.lucidchart.com/}{Lucidchart} pour les diagrammes UML, Microsoft\textregistered{} ToDo pour attribuer des tâches, La forge pour suivre les progrès et Whatsapp et les réunions régulières pour communiquer efficacement entre les membres de l'équipe.
+
+
+
+Cette organisation a permis de développer un projet complet et fonctionnel, offrant une expérience utilisateur riche et intuitive pour le tri de données.
+
+
+
+\chapter{Élements techniques}
+\section{Descriptions des algorithmes}
+
+\subsection{Count Sort}\label{sec:count}
+L'algorithme Counting Sort est une méthode de tri efficace pour trier des éléments dans un tableau en utilisant un tableau de comptage pour suivre le nombre d'occurrences de chaque élément distinct. En parcourant le tableau d'entrée, il compte le nombre d'occurrences de chaque élément et calcule une somme préfixe pour déterminer les positions de chaque élément dans le tableau de sortie trié. Cette approche évite l'utilisation de comparaisons entre les éléments, ce qui en fait un algorithme de tri linéaire en termes de complexité , ce qui est particulièrement utile lorsque les éléments à trier ont des clés dans un intervalle limité.
+\\ \\ Voici un PseudoCode de CountSort:
+\vspace{0.2cm}
+\begin{algorithm}
+\caption{TRI\_DENOMBREMENT(tab)}
+\begin{algorithmic}[1]
+\State $taille \gets$ longueur(tab)
+\State $M \gets$ maximum(tab)
+\State $C \gets$ tableau de taille M+1, initialisé à 0
+\For {chaque élément $x$ dans tab}
+    \State $C[x] \gets C[x] + 1$
+\EndFor
+\For {$i$ de 1 à M}
+    \State $C[i] \gets C[i] + C[i-1]$
+\EndFor
+\State $res \gets$ tableau de même taille que tab
+\For {chaque élément $x$ dans tab (en partant de la fin)}
+    \State $res[C[x]-1] \gets x$
+    \State $C[x] \gets C[x] - 1$
+\EndFor
+\State \textbf{Retourner} res
+\end{algorithmic}
+\end{algorithm}
+
+Dans cet exemple, nous montrons comment utiliser l'algorithme Counting Sort sur une suite d'entiers donnée. Chaque ligne représente une étape de l'algorithme, permettant de suivre le processus de tri pas à pas.
+\begin{figure}[H]
+
+
+    \includegraphics[width=0.5\textwidth]{count_images/1.png}
+    \includegraphics[width=0.5\textwidth]{count_images/2.png}\par\vspace{0.5cm}
+    \includegraphics[width=0.5\textwidth]{count_images/3.png}
+    \includegraphics[width=0.5\textwidth]{count_images/4.png}\par\vspace{0.5cm}
+    \includegraphics[width=0.5\textwidth]{count_images/5.png}
+    \includegraphics[width=0.5\textwidth]{count_images/6.png}\par\vspace{0.5cm}
+    \vspace{-10pt}
+    \begin{center}
+        \textbf{.}\\\textbf{.}\\\textbf{.}
+    \end{center}
+    % \includegraphics[width=0.5\textwidth]{count_images/7.png}
+    % \includegraphics[width=0.5\textwidth]{count_images/8.png}\par\vspace{0.5cm}
+    % \includegraphics[width=0.5\textwidth]{count_images/9.png}
+    % \includegraphics[width=0.5\textwidth]{count_images/10.png}\par\vspace{0.5cm}
+    \includegraphics[width=0.5\textwidth]{count_images/11.png}
+    \includegraphics[width=0.5\textwidth]{count_images/12.png}\par\vspace{0.5cm}
+    \caption{Illustration des étapes du tri par comptage (CountSort)}
+\end{figure}
+\subsection{Radix Sort}\label{sec:radix}
+
+L'algorithme de tri par base, également connu sous le nom de Radix Sort, trie les éléments d'un tableau en examinant les chiffres individuels des nombres qui le composent. Il effectue cette opération pour chaque position décimale, en commençant par les unités et en se déplaçant progressivement vers les chiffres les plus élevés.
+
+L'algorithme fonctionne comme suit :
+
+\begin{enumerate}
+    \item \textbf{Initialisation} : Trouver la valeur maximale dans le tableau afin de déterminer le nombre de passages nécessaires pour trier tous les chiffres.
+    
+    \item \textbf{Tri par dénombrement (Count Sort)} : Pour chaque position décimale, appliquer le tri par dénombrement pour trier les éléments du tableau en fonction du chiffre à cette position. Ce tri place les éléments dans des seaux en fonction de leur chiffre à la position actuelle.
+    
+    \item \textbf{Répétition} : Répéter l'étape 2 pour chaque position décimale, en passant des unités aux chiffres les plus élevés. Chaque passage trie les éléments du tableau en fonction du chiffre à la position actuelle, en utilisant le tri par dénombrement.
+    
+    \item \textbf{Réassemblage} : Une fois que tous les chiffres ont été triés à chaque position décimale, le tableau est considéré comme trié.
+\end{enumerate}
+
+
+Voici un exemple illustrant le fonctionnement de l'algorithme de tri par base sur le tableau :
+\\ \\  \\
+\begin{figure}[H]
+    \vspace{-35pt}
+    \centering
+    
+    \begin{minipage}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{radix_images/Radix-Sort1.png}
+        \caption{Étape 1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{radix_images/Radix-Sort--2.png}
+        \caption{Étape 2}
+    \end{minipage}
+    \vspace{0.5cm} % Espacement vertical entre les deux paires d'images
+    \begin{minipage}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{radix_images/Radix-Sort--3.png}
+        \caption{Étape 3}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.45\textwidth}
+        \includegraphics[width=\textwidth]{radix_images/Radix-Sort--4.png}
+        \caption{Étape 4}
+    \end{minipage}
+    \vspace{0.5cm} % Espacement vertical entre les deux paires d'images
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[b]{0.45\textwidth}
+    \vspace{-15pt}
+        \includegraphics[width=\textwidth]{radix_images/Radix-Sort--5.png}
+        \caption{Étape 5}
+    \end{minipage}
+    \caption{Illustration des étapes du tri par base (Radix Sort)}
+    \label{fig:radix_sort_steps}
+\end{figure}
+
+\subsection{Fonction de swapRandom}\label{sec:radix}
+La fonction swaprandom de la classe RandomGenerator est chargée de générer un tableau avec un degré de désordre spécifié. Elle opère en effectuant des permutations aléatoires dans le tableau initial. Pour garantir que les éléments restent consécutifs de 0 à size, elle évite de créer des copies supplémentaires du tableau. Au lieu de cela, elle opère directement sur le tableau initial. Le nombre de permutations est ajusté dynamiquement jusqu'à ce que le pourcentage de désordre souhaité soit atteint. Pour ce faire, elle utilise une approche itérative, sélectionnant aléatoirement deux indices distincts et échangeant les éléments correspondants avec l’impossibilité de revenir à la distribution initiale et cela est du à la contrainte qu’un élément i doit pas revenir vers sa position initiale qui est de i. Cette opération est répétée jusqu'à ce que le pourcentage de désordre spécifié soit atteint avec le nombre de permutation défini auparavant, cependant en cas de non satisfaction du pourcentage souhaité, des permutations supplémentaires sont faite et c’est ça se qui rend la fonction plus performante et plus dynamique en terme de nombre de permutation. Une fois le désordre introduit est atteint, le tableau résultant est retourné et les algorithmes peuvent dorénavant opérer dessus.\\
+\\ Voici un pseudoCode de la fonction:
+\begin{algorithm}
+\caption{swap\_random()}
+\begin{algorithmic}[1]
+    \State $res \gets$ new int[size]
+    \For{$i \gets 0$ to $size-1$}
+        \State $res[i] \gets tab[i]$
+    \EndFor
+    \State $nb\_swaps \gets (disorderPercentage \times size) / (100 \times 2)$
+    \State $progress \gets 0$
+    \While{not isAcceptablePercentage()}
+        \State $idx1 \gets$ rand.nextInt(size)
+        \State $idx2 \gets$ rand.nextInt(size)
+        \While{$idx1 = idx2$ or $(res[idx1] = idx2$ or $res[idx2] = idx1)$}
+            \State $idx1 \gets$ rand.nextInt(size)
+            \State $idx2 \gets$ rand.nextInt(size)
+        \EndWhile
+        \State $tmp \gets res[idx1]$
+        \State $res[idx1] \gets res[idx2]$
+        \State $res[idx2] \gets tmp$
+        \State $progress \gets progress + 1$
+        \If{$progress = (nb\_swaps - nb\_differences / 2)$}
+            \State calculateRealPercentage(res)
+            \State $progress \gets 0$
+        \EndIf
+    \EndWhile
+    \State \textbf{return} $res$
+
+\end{algorithmic}
+\end{algorithm}
+\newpage
+\section{Descriptions des structures de données et des données}
+\vspace{20pt}
+La structure de données utilisée dans ce projet est un tableau d'entiers. Cette décision a été prise pour optimiser l'efficacité et la rapidité d'accès aux données. Un tableau d'entiers offre un accès constant aux éléments, ce qui signifie que l'accès à n'importe quelle case du tableau se fait en temps constant O(1). De plus, sa disposition contiguë en mémoire facilite la manipulation des données.
+
+\vspace{10pt}
+
+Un avantage supplémentaire de cette structure est la facilité de permutation entre les éléments contenus dans le tableau. Étant donné que les éléments sont des entiers consécutifs de 0 à la taille du tableau, aucune copie supplémentaire n'est nécessaire pour effectuer des permutations. Les opérations de permutation peuvent être effectuées directement sur les éléments du tableau, ce qui améliore l'efficacité du traitement des données.
+
+\chapter{Architecture du projet}
+\vspace{-25pt}
+\section{Description des paquetages non standards utilisés}
+Notre projet suit le modèle MVC (Modèle-Vue-Contrôleur), une architecture qui sépare clairement les responsabilités entre les différentes composantes de l'application.
+
+\begin{enumerate}
+    \item \textbf{Modèle} : Représenté par la classe Algorithm, gère les données et la logique métier de l'application. Il comprend les algorithmes de tri et maintient l'état, tel que le nombre de comparaisons et le temps d'exécution. De plus, il communique avec le Contrôleur pour les actions et partage également son état actuel avec la Vue pour refléter les mises à jour à l'utilisateur.
+    
+    \item \textbf{Contrôleur} : Joue un rôle crucial dans notre architecture en gérant le processus de tri des données. Il reçoit les actions de l'utilisateur depuis l'interface graphique et orchestre l'exécution des algorithmes de tri correspondants sur les ensembles de données générés par le Modèle.
+    
+    \item \textbf{Interface Graphique (Vue)} : Elle offre à l'utilisateur une expérience visuelle pour interagir avec l'application. Elle communique avec le Contrôleur pour refléter en temps réel les états de tri et les résultats à l'utilisateur . 
+\end{enumerate}
+    Voici le diagramme de classe  qui résume notre architecture MVC.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{diagrammedeclasses/mvcmodel.png}
+\caption{Architecture MVC du projet}
+\end{figure}
+\newpage
+\section{Diagrammes des modules et des classes}
+
+\subsection{Le package model}
+
+Le package \textbf{model} contient la logique métier de notre application. Il est responsable de la gestion des données et des algorithmes de tri. Dans ce package, nous avons implémenté quatre générateurs de tableaux et onze algorithmes de tri différents.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\linewidth]{diagrammedeclasses/modelgenalgo.png}
+\caption{Diagramme de classes du package model}
+\end{figure}
+\newpage
+\subsection{Le package view}
+Le package \textbf{view} concerne l'interface utilisateur de notre application. Il offre une expérience visuelle à l'utilisateur pour interagir avec les fonctionnalités de tri.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{diagrammedeclasses/view.png}
+    \caption{Diagramme de classes du package view}
+\end{figure}
+
+\subsection{Le package utils}
+
+Le package \textbf{utils} regroupe diverses classes utilitaires nécessaires au bon fonctionnement de l'application.
+
+\begin{figure}[H]
+                \centering
+                \includegraphics[width=0.7\linewidth]{diagrammedeclasses/utils.png}
+                \caption{Diagramme du package utils}
+               
+            \end{figure}
+
+
+
+
+\newpage
+\section{Visualisation des expérimentations}
+
+Pour visualiser les résultats des expérimentations, nous avons mis en place un processus de collecte de données détaillées sur l'exécution des algorithmes de tri. Ces données sont ensuite analysées et présentées sous forme de graphiques pour une compréhension plus claire.
+
+
+\begin{enumerate}
+    \item \texttt{txtToCsv.py} :
+    \begin{itemize}
+        \item Script Python pour convertir des fichiers texte en format CSV en extrayant les données et en les organisant en colonnes spécifiques.
+        \item Génère un fichier CSV avec les données extraites, incluant des colonnes telles que 'Algorithme', 'Taille', 'DesordrePourcentage', 'TempsPris', 'NbInstructions', et 'Generator'.
+    \end{itemize}
+    
+    \item \texttt{launch.sh} :
+    \begin{itemize}
+        \item Script shell pour lancer un script Java avec des arguments spécifiés, tels que la taille du tableau, le pourcentage de désordre et le générateur.
+    \end{itemize}
+    
+    \item \texttt{Graphe.py} :
+    \begin{itemize}
+        \item Script Python pour générer des graphiques à partir des données du fichier CSV.
+        \item Génère des graphiques pour chaque algorithme avec différentes valeurs de désordre et de générateur, sauvegardant les graphiques en fichiers PNG dans des répertoires spécifiques nommés par l'algorithme visualisé et la date et l'heure pour assurer que les données des prochaines analyses n'écrasent pas les anciennes.
+    \end{itemize}
+\end{enumerate}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{exp.png}
+    \caption{Architecture du package expérimentation}
+\end{figure}
+
+
+
+
+
+\chapter{Expérimentations}
+\section{Introduction}
+
+Dans cette analyse, nous examinons les performances des 11 algorithmes de tri implémentés dans notre projet (mentionnés \hyperref[sec:algos]{plus haut dans le rapport}). Nous évaluons ces algorithmes en fonction de la taille des données à trier, du degré de désordre dans ces données (dans le cas de Random generator) et des différents générateurs. L'objectif est de comprendre comment chaque algorithme se comporte dans différentes situations et d'identifier celui qui offre les meilleures performances globales.
+
+\section{Méthodologie de l'analyse}
+
+Pour chaque algorithme, nous étudions deux aspects principaux : le temps de tri nécessaire pour traiter les données et le nombre d'instructions exécutées par l'algorithme. Ces mesures nous permettent d'évaluer l'efficacité et la complexité de chaque algorithme dans différents scénarios.
+
+\section{Paramètres étudiés}
+\begin{itemize}
+    \item Taille des données à trier : Nous avons étudié les performances des algorithmes pour différentes tailles de données, allant de 10.000 à 290.000 éléments avec un pas de 10.000 entre chaque exécution. Cela nous permet de comprendre comment chaque algorithme évolue en termes de temps d'exécution et de complexité à mesure que la taille des données augmente.
+    \item Degré de désordre : Nous avons également varié le degré de désordre dans les données, en utilisant des pourcentages de désordre allant de 20\% à 90\% (pour Random generator). Cela simule des situations réalistes où les données peuvent être plus ou moins désordonnées. L'impact du désordre sur les performances des algorithmes est analysé pour comprendre leur robustesse dans des scénarios de données réelles.
+    \item Générateurs des données : Nous avons utilisé \hyperref[sec:gens]{quatre générateurs} de données différents pour évaluer les performances des algorithmes de tri dans divers contextes
+\end{itemize}
+
+
+
+section{Analyse des performances}
+
+Nous discutons également des performances générales de chaque algorithme et de leurs applications potentielles dans des environnements réels. En comprenant les forces et les faiblesses de chaque algorithme, les développeurs peuvent choisir celui qui convient le mieux à leurs besoins spécifiques en termes de performances et d'efficacité.
+\\
+\subsection{Analyse générale des algorithmes}
+Après avoir lancé des expérimentations qui ont duré plus de 3 heures 30 min (figure ci-dessous) on a pu analyser les résultats et faire un tas de remarques. 
+
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{fin_experimentation.png}
+    \caption{Fin des expérimentations }
+\end{figure}
+
+
+L'évaluation des algorithmes de tri révèle des performances variables. Le Selection Sort et le Bubble Sort montrent des temps d'exécution élevés et une efficacité limitée, tandis que le Merge Sort se distingue par sa rapidité et sa stabilité. L'Insertion Sort offre des performances moyennes mais peut être instable selon les données. Le Heap Sort est solide et constant, tandis que le Comb Sort et le Shell Sort sont moyennement efficaces. Le Radix Sort est performant, surtout pour de grands ensembles de données. Le Cocktail Sort est légèrement meilleur que le Bubble Sort. Enfin, le Count Sort est robuste pour des ensembles de données de taille moyenne. Ces résultats orientent le choix des algorithmes en fonction des exigences spécifiques de chaque application.
+
+\subsection{Analyse individuelle des algorithmes}
+
+\subsubsection{Selection Sort:}
+    Il montre des performances médiocres dans tous les cas avec des temps d'exécution relativement élevés, surtout pour des ensembles de données plus importants.
+    Son temps d'exécution reste relativement constant quelle que soit la disposition des données, ce qui peut être considéré comme une caractéristique stable mais peu performante.
+
+\subsubsection{Bubble Sort:}
+    Comme le Selection Sort, il présente des performances faibles, avec des temps d'exécution élevés, surtout pour des ensembles de données plus grands.
+    Son temps d'exécution est également relativement stable, mais plus élevé que la plupart des autres algorithmes, indiquant une faible efficacité.
+
+\subsubsection{Merge Sort:}
+    Il montre des performances beaucoup plus élevées que les deux précédents, avec des temps d'exécution beaucoup plus bas, surtout pour des ensembles de données plus grands.
+    Il maintient des performances constantes et relativement stables, quel que soit le type de données.
+
+\subsubsection{Insertion Sort:}
+    Il a des performances médiocres, surtout pour des ensembles de données plus grands, mais meilleures que Selection Sort et Bubble Sort.
+    Son temps d'exécution peut varier considérablement en fonction de la disposition des données, ce qui indique une faible stabilité dans certains cas.
+
+\subsubsection{Heap Sort:}
+    Il affiche des performances solides et relativement constantes dans toutes les conditions, avec des temps d'exécution relativement bas même pour de grands ensembles de données.
+    Cela indique une bonne stabilité et une efficacité généralement élevée.
+
+\subsubsection{Comb Sort:}
+    Il montre des performances similaires à celle du Bubble Sort et du Selection Sort, bien qu'un peu meilleure dans certains cas.
+    Son temps d'exécution est relativement stable mais plus élevé que des algorithmes plus efficaces comme Merge Sort ou Heap Sort.
+
+\subsubsection{Shell Sort:}
+    Il offre des performances relativement stables avec des temps d'exécution moyens, mais il est moins efficace que Merge Sort ou Heap Sort.
+    Sa stabilité et son efficacité sont légèrement meilleures que celles de Bubble Sort ou Selection Sort.
+
+\subsubsection{Radix Sort:}
+    Il montre des performances solides, en particulier pour les ensembles de données plus grands, avec des temps d'exécution relativement bas.
+    Il semble maintenir une bonne stabilité dans différents scénarios.
+
+\subsubsection{Cocktail Sort:}
+    Il a des performances généralement meilleures que Bubble Sort ou Selection Sort, mais reste inférieur en termes d'efficacité par rapport à Merge Sort ou Heap Sort.
+    Sa stabilité est relativement bonne, bien que légèrement moins stable que certains autres algorithmes.
+
+\subsubsection{Count Sort:}
+    Il offre des performances solides dans la plupart des cas, en particulier pour des ensembles de données de petite à moyenne taille, avec des temps d'exécution relativement bas.
+    Sa stabilité et son efficacité en font un bon choix dans certains scénarios, bien que sa mise en œuvre puisse ne pas être aussi simple que d'autres algorithmes.
+
+
+\section{Graphiques}
+En examinant les graphes, nous avons constaté que certains algorithmes présentent une tendance vers une complexité qui se rapproche de zéro. Cette observation peut s'expliquer par le fait que le nombre de comparaisons effectuées par ces algorithmes est nettement inférieur à celui indiqué sur le graphe qui est adapté par rapport au min et max du nombre de comparaisons efféctué par chaque algorithme. Ainsi, il est possible d'interpréter cela comme une indication de l'efficacité remarquable de ces algorithmes dans des situations spécifiques.
+
+Pour analyser plus en détail le comportement de ces algorithmes et comprendre pourquoi leur complexité semble converger vers zéro dans certaines situations, le fichier \textbf{graphe.py} offre la possibilité de visualiser les graphiques de chaque algorithme individuellement. Cette approche permet une analyse approfondie des performances des algorithmes, ce qui est essentiel pour évaluer leur efficacité dans divers contextes.
+\begin{figure}[H]
+
+    \centering
+
+        \includegraphics[width=1\linewidth]{graphiques/BubbleSort_RandomGenerator_60.0_2903_1710.png}
+        \caption{Algorithme BubbleSort sur un désordre de 60\%}
+ \end{figure}
+\begin{figure}[H]
+\centering
+        \includegraphics[width=01\linewidth]{graphiques/QuickSort_RandomGenerator_50.0_2903_1710.png}
+        \caption{Algorithme QuickSort sur un désordre de 50\%}
+\end{figure}
+    \vspace{0.5cm} % Espacement vertical entre les deux paires d'images
+\begin{figure}[H]
+\centering
+        \includegraphics[width=01\linewidth]{graphiques/RepeatedGenerator_0_2903_1647.png}
+        \caption{Performance de tout les algorithmes sur le Repeated genrator}
+
+\end{figure}
+\begin{figure}[H]
+\centering
+        \includegraphics[width=01\linewidth]{graphiques/RandomGenerator_90.0_2903_1647.png}
+        \caption{Performance de tout les algorithmes sur le Random generator}
+
+    \vspace{0.5cm} % Espacement vertical entre les deux paires d'images
+\end{figure}
+
+
+
+\chapter{Conclusion}
+
+\section{Récapitulatif de la problématique et de la réalisation}
+
+Dans ce projet, nous avons abordé la problématique de l'efficacité des algorithmes de tri dans divers scénarios. Notre objectif était d'explorer et de comparer différents algorithmes de tri afin de comprendre leur comportement dans des situations réelles. Pour ce faire, nous avons mis en place un ensemble d'expérimentations et d'analyses visant à évaluer les performances de ces algorithmes dans des conditions variées.
+
+\section{Récapitulatif des résultats}
+
+Nos expérimentations ont permis de mettre en lumière plusieurs aspects importants :
+
+\vspace{12pt}
+    - Nous avons observé que certains algorithmes de tri sont plus efficaces que d'autres dans des contextes spécifiques. Par exemple, le tri fusion s'est avéré être une option efficace pour trier de grandes quantités de données dans des ensembles désordonnés, tandis que le tri par insertion a montré de meilleures performances pour des ensembles de données de petite taille.
+
+
+
+   - En étudiant les résultats des expérimentations, nous avons pu identifier les forces et les faiblesses de chaque algorithme de tri, ce qui nous a permis de recommander des choix appropriés en fonction des caractéristiques des données à trier.
+
+\section{Propositions d’améliorations}
+
+Malgré les résultats obtenus, il reste encore des pistes d'amélioration à explorer pour approfondir notre compréhension des algorithmes de tri et de leurs performances. Voici quelques propositions :
+\vspace{12pt}
+
+    - Étendre nos expérimentations pour inclure une gamme plus large de types de données, tout en maintenant des ensembles de données de taille similaire. Cette approche nous permettra d'évaluer la capacité de nos algorithmes de tri à traiter différents types de données, 
+
+    - Explorer d'autres variantes d'algorithmes de tri et étudier leur impact sur les performances.
+
+    - Intégrer des techniques d'optimisation supplémentaires pour améliorer encore les performances des algorithmes de tri dans des contextes spécifiques.
+    
+\vspace{12pt}
+En conclusion, ce projet nous a permis d'acquérir une compréhension approfondie des algorithmes de tri et de leurs performances. Les résultats obtenus pourraient avoir des implications pratiques dans le domaine du traitement de données, en aidant à choisir les meilleurs algorithmes pour des tâches de tri spécifiques.
+
+\end{document}
+
+
