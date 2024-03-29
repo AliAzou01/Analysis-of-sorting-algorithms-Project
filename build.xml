@@ -1,4 +1,4 @@
-<project name="Random_Generator_Optimised" default="run" basedir=".">
+<project name="Analyse_des_algorithmes_de_tris" default="run" basedir=".">
     <property name="app.name" value="Random_Generator"/>
     <property name="app.version" value="0.1"/>
     <property name="app.fullname" value="${app.name}-${app.version}"/>
@@ -10,6 +10,20 @@
     <property name="lib.home" value="${basedir}/lib"/>
     <!-- /<property name="python" value="src/model/python"/> -->
     <property name="javac.encoding" value="UTF-8"/>
+
+    <tstamp>
+        <!-- Formatage de la date et de l'heure actuelles -->
+        <format property="current.date" pattern="yyyy-MM-dd"/>
+        <format property="current.time" pattern="HH-mm-ss"/>
+    </tstamp>
+
+    <target name="create_stats_directory" unless="stats.directory.created">
+        <!-- Créer le répertoire stats dans le répertoire 'experimentations' -->
+        <mkdir dir="${experimentations.home}/stats_${current.date}_${current.time}"/>
+        <!-- Extraire le nom du répertoire et le stocker dans une propriété -->
+        <basename property="stats.directory.name" file="${experimentations.home}/stats_${current.date}_${current.time}"/>
+        <property name="stats.directory.created" value="true"/>
+    </target>
 
     <!-- Compile options -->
     <property name="compile.debug" value="true"/>
@@ -23,7 +37,6 @@
     <target name="clean" description="Delete old build and dist directories">
         <delete dir="${build.home}"/>
         <delete dir="${dist.home}"/>
-        <delete file="${experimentations.home}/stats.txt"/>
         <delete file="${experimentations.home}/stats.csv"/>
     </target>
 
@@ -102,15 +115,15 @@
  
 
     
-    <target name="run_bash" depends="dist">
+    <target name="run_bash" depends="dist,create_stats_directory">
         <exec executable="bash" failonerror="true">
-            <arg line="${experimentations.home}/generation.sh ${build.home}"/>
+            <arg line="${experimentations.home}/generation.sh ${build.home} ${stats.directory.name}"/>
         </exec>
     </target>
 
-    <target name="run_convertion_file" depends="run_bash">
+    <target name="run_experimentations" depends="run_bash">
         <exec executable="python3" failonerror="true">
-            <arg line="${experimentations.home}/file.py"/>
+            <arg line="${experimentations.home}/txtToCsv.py ${stats.directory.name}"/>
         </exec>
     </target>
 
@@ -126,7 +139,7 @@
     </target>
 
     <!-- Run target of experimentations-->
-    <target name="run_experimentations" depends="">
+    <target name="run_graph" depends="">
         <exec executable="python3" failonerror="true">
             <arg line="${experimentations.home}/Graphe.py ${experimentations.home}"/>
             

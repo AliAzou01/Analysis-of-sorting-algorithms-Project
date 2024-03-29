@@ -19,7 +19,7 @@ public class MergeSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
-    public long getExec_time() {
+    public double getExec_time() {
         return super.getExec_time();
     }
 
@@ -38,11 +38,11 @@ public class MergeSort extends Algorithm {
         super.setTab(tab);
         int start = 0;
         int end = this.tab.length - 1;
-        long beginT = System.nanoTime();
+        double beginT = System.nanoTime();
         mergeSort(start, end);
-        long endT = System.nanoTime();
+        double endT = System.nanoTime();
 
-        super.setExec_time((endT - beginT) / (long)1e9);
+        super.setExec_time((endT - beginT) / 1e9);
         return this.tab;
     }
 

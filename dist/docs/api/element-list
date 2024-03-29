@@ -2,5 +2,6 @@ model
 model.algorithms
 model.generators
 tests.algorithmsTests
+tests.generatorsTests
 utils
 view

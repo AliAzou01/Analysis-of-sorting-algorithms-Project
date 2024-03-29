@@ -26,7 +26,7 @@ public class BubbleSort extends Algorithm {
     @Override
     public int[] sort(int tab[]) {
         super.setNb_comparaison(0);
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
         int size = tab.length;
 
         // pr stocker les resultats triés
@@ -58,8 +58,8 @@ public class BubbleSort extends Algorithm {
                 break;
 
         }
-        long end = System.nanoTime();
-        super.setExec_time((end - begin) / (long) 1e9);
+        double end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
         return res;
     }
 

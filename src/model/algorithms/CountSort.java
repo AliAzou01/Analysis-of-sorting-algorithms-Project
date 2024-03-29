@@ -26,7 +26,7 @@ public class CountSort extends Algorithm {
     @Override
     public int[] sort(int tab[]) {
         super.setNb_comparaison(0);
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
 
         int size = tab.length;
         int M = 0;
@@ -37,21 +37,24 @@ public class CountSort extends Algorithm {
         }
 
         // pr trouver la valeur maximale dans le tab
+        super.setTab(res);
         for (int i = 0; i < size; i++) {
             M = Math.max(M, tab[i]);
+            super.setNb_comparaison(super.getNb_comparaison() + 1);
         }
-        super.setTab(res);
         // on initialise un tableau pour compter les occurrences de chaque élément
         int[] countArray = new int[M + 1];
 
         // compter les occ de chaque element
         for (int i = 0; i < size; i++) {
             countArray[tab[i]]++;
+            
         }
 
         // màj le tab de comptage pour avoir les positions finales des éléments
         for (int i = 1; i <= M; i++) {
             countArray[i] += countArray[i - 1];
+            super.setNb_comparaison(super.getNb_comparaison() + 1);
         }
 
         // placer les éléments dans le tableau de sortie
@@ -60,10 +63,11 @@ public class CountSort extends Algorithm {
             countArray[tab[i]]--;
             super.setIndex1(i);
             super.setTab(res);
+            super.setNb_comparaison(super.getNb_comparaison() + 1);
         }
 
-        long end = System.nanoTime();
-        super.setExec_time((end - begin) / (long) 1e9);
+        double end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
 
         return res;
     }

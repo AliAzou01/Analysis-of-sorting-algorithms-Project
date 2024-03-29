@@ -29,11 +29,11 @@ public class QuickSort extends Algorithm {
         }
         super.setTab(res);
 
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
         quickSort(res, 0, n - 1);
-        long end = System.nanoTime();
+        double end = System.nanoTime();
 
-        super.setExec_time((end - begin) / (long) 1e9);
+        super.setExec_time((end - begin) / 1e9);
 
         return res;
     }

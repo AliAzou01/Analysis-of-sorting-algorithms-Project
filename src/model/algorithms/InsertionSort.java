@@ -17,7 +17,7 @@ public class InsertionSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
-    public long getExec_time() {
+    public double getExec_time() {
         return super.getExec_time();
     }
 
@@ -37,7 +37,7 @@ public class InsertionSort extends Algorithm {
         }
         super.setTab(res);
 
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
 
         for (int j = 1; j < n; j++) {
             int key = res[j];
@@ -54,9 +54,9 @@ public class InsertionSort extends Algorithm {
             res[i + 1] = key;
             setTab(res);
         }
-        long end = System.nanoTime();
+        double end = System.nanoTime();
 
-        super.setExec_time((end - begin) / (long) 1e9);
+        super.setExec_time((end - begin) / 1e9);
 
         return res;
     }

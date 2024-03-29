@@ -26,7 +26,7 @@ public class CocktailSort extends Algorithm {
     @Override
     public int[] sort(int tab[]) {
         super.setNb_comparaison(0);
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
         int size = tab.length;
 
         // pour stocker les résultats triés
@@ -51,6 +51,7 @@ public class CocktailSort extends Algorithm {
                     super.setIndex1(j);
                     super.setIndex2(j + 1);
                     super.setTab(res);
+                    super.setNb_comparaison(super.getNb_comparaison() + 1);
                 }
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
             }
@@ -70,6 +71,7 @@ public class CocktailSort extends Algorithm {
                     super.setIndex1(j);
                     super.setIndex2(j + 1);
                     super.setTab(res);
+                    super.setNb_comparaison(super.getNb_comparaison() + 1);
                 }
                 super.setNb_comparaison(super.getNb_comparaison() + 1);
             }
@@ -77,8 +79,8 @@ public class CocktailSort extends Algorithm {
             if (!swapped)
                 break;
         }
-        long end = System.nanoTime();
-        super.setExec_time((end - begin) / (long) 1e9);
+        double end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
         return res;
     }
 }

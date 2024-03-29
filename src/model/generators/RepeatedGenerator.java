@@ -24,4 +24,8 @@ public class RepeatedGenerator extends Generator implements ArrayGenerator {
         return tab;
     }
 
+    public double getDisorderPercentage(){
+        return 0;
+    }
+
 }

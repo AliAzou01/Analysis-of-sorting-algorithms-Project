@@ -33,4 +33,11 @@ public abstract class Generator {
      */
     public abstract int[] generate();
 
+    /**
+     * Méthode qui retourne le pocentage désordre du tableau.
+     * 
+     * @return porcentage du tableau
+     */
+    public abstract double getDisorderPercentage();
+
 }

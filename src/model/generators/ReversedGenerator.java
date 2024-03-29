@@ -26,4 +26,8 @@ public class ReversedGenerator extends Generator implements ArrayGenerator {
         return tab;
     }
 
+    public double getDisorderPercentage(){
+        return 0;
+    }
+
 }

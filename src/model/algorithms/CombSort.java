@@ -17,7 +17,7 @@ public class CombSort extends Algorithm {
         return super.getNb_comparaison();
     }
 
-    public long getExec_time() {
+    public double getExec_time() {
         return super.getExec_time();
     }
 
@@ -34,7 +34,7 @@ public class CombSort extends Algorithm {
         int n = tab.length;
         int gap = n; // espacement(gap)
         boolean swapped = true;
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
 
         while (gap != 1 || swapped) {
             gap = getNextGap(gap); // calculer le prochain gap
@@ -56,8 +56,8 @@ public class CombSort extends Algorithm {
             }
         }
 
-        long end = System.nanoTime();
-        super.setExec_time((end - begin) / (long) 1e9);
+        double end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
         return tab;
     }
 

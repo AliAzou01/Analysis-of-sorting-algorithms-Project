@@ -27,7 +27,7 @@ public class SelectionSort extends Algorithm {
     @Override
     public int[] sort(int tab[]) {
         super.setNb_comparaison(0);
-        long begin = System.nanoTime();
+        double begin = System.nanoTime();
         int[] res = new int[tab.length];
         for (int i = 0; i < res.length; i++) {
             res[i] = tab[i];
@@ -51,12 +51,12 @@ public class SelectionSort extends Algorithm {
             res[i] = tmp;
             super.setTab(res);
         }
-        long end = System.nanoTime();
-        super.setExec_time((end - begin) / (long) 1e9);
+        double end = System.nanoTime();
+        super.setExec_time((end - begin) / 1e9);
         return res;
     }
 
-    public long getExec_time() {
+    public double getExec_time() {
         return super.getExec_time();
     }
 

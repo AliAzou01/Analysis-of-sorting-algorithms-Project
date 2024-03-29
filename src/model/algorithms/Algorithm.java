@@ -20,7 +20,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
     /**
      * Temps d'exécution de l'algorithme
      */
-    private long exec_time;
+    private double exec_time;
 
     /**
      * Indices pour suivre l'état de l'algorithme
@@ -77,7 +77,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
      * 
      * @returns Le temps d'exécution de l'algorithme.
      */
-    public long getExec_time() {
+    public double getExec_time() {
         return exec_time;
     }
 
@@ -87,7 +87,7 @@ public abstract class Algorithm extends AbstractModeleEcoutable {
      * 
      * @param Le nouveau temps d'exécution de l'algorithme.
      */
-    public void setExec_time(long exec_time) {
+    public void setExec_time(double exec_time) {
         this.exec_time = exec_time;
 
         // première et Dernière instruction effectuée par l'algorithme
