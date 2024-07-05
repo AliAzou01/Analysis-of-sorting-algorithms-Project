@@ -1,9 +1,5 @@
 -Analyse des algorithmes de tri
--Membres du groupe:
-	-OULMAHDI riad (N°ETD: 22112014)
-	-FENNOUCH Syphax (N°ETD: 2212270)
-	-KHEYAR Aya (N°ETD: 22309769)
-	-AZOU Ali (N°ETD: 22212179)
+
 	
 
 Ce projet fournit des outils nécessaires à l'analyse des algorithmes de tri. Il comprend des fonctionnalités de compilation, d'exécution de tests, de génération de documentation et d'exécution d'expérimentations.
